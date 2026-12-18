@@ -860,9 +860,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T19:09:08Z",
+      "last_status": "error",
+      "last_error": "Message: timeout: Timed out receiving message from renderer: 29.657\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x0000000102f6fcc4 chromedriver + 3013828\n1   chromedriver                        0x00000001032d1b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x00000001032c67a0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102364\n3   chromedriver                        0x00000001032c6588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n4   chromedriver                        0x00000001032c4e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n5   chromedriver                        0x00000001032c5324 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 97120\n6   chromedriver                        0x00000001032ce4c8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 134404\n7   chromedriver                        0x00000001032db24c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 187016\n8   chromedriver                        0x00000001032b6a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n9   chromedriver                        0x00000001032c58e8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 98596\n10  chromedriver                        0x00000001032db110 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 186700\n11  chromedriver                        0x000000010333b4d4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 580880\n12  chromedriver                        0x00000001032b6a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x0000000103301738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n14  chromedriver                        0x0000000102f2fc74 chromedriver + 2751604\n15  chromedriver                        0x0000000102f42030 chromedriver + 2826288\n16  chromedriver                        0x0000000102f279f4 chromedriver + 2718196\n17  chromedriver                        0x0000000102f428f8 chromedriver + 2828536\n18  chromedriver                        0x0000000102f1b0cc chromedriver + 2666700\n19  chromedriver                        0x0000000102f5ed44 chromedriver + 2944324\n20  chromedriver                        0x0000000102f5eeb8 chromedriver + 2944696\n21  chromedriver                        0x0000000102f6f850 chromedriver + 3012688\n22  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n23  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "sill-terhar-motors-broomfield": {
@@ -873,16 +873,38 @@
       "state": "CO",
       "zip": "80020",
       "address": "150 Alter St, Broomfield, CO 80020",
-      "phone": null,
+      "phone": "(303) 469-1801",
       "website": "https://sthmotors.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://sthmotors.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://sthmotors.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://sthmotors.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:09:46Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 33
     },
     "korf-ford-brush": {
       "id": "korf-ford-brush",
@@ -892,16 +914,33 @@
       "state": "CO",
       "zip": "80723",
       "address": "501 Edison St, Brush, CO 80723",
-      "phone": null,
+      "phone": "(970) 842-0405",
       "website": "https://www.korfford.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.korfford.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.korfford.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:10:24Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 18
     },
     "faricy-boys-ford-canon-city": {
       "id": "faricy-boys-ford-canon-city",
@@ -911,16 +950,38 @@
       "state": "CO",
       "zip": "81212",
       "address": "2501 Fremont Drive, Canon City, CO 81212",
-      "phone": null,
+      "phone": "(719) 269-1077",
       "website": "https://www.faricyford.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.faricyford.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.faricyford.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.faricyford.com/new-vehicles/hybrids-evs/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:11:01Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "castle-rock-chevrolet-gmc-castle-rock": {
       "id": "castle-rock-chevrolet-gmc-castle-rock",
@@ -936,9 +997,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T19:11:03Z",
+      "last_status": "error",
+      "last_error": "Message: unknown error: net::ERR_SSL_VERSION_OR_CIPHER_MISMATCH\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x0000000100a7bcc4 chromedriver + 3013828\n1   chromedriver                        0x0000000100dddb04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x0000000100ddbbb0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 140268\n3   chromedriver                        0x0000000100dd292c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102760\n4   chromedriver                        0x0000000100dd3b1c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 107352\n5   chromedriver                        0x0000000100dd2c6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 103592\n6   chromedriver                        0x0000000100dd27f0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102444\n7   chromedriver                        0x0000000100dd2588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n8   chromedriver                        0x0000000100dd0e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n9   chromedriver                        0x0000000100dd11fc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 96824\n10  chromedriver                        0x0000000100de07f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 159792\n11  chromedriver                        0x0000000100e476b4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581360\n12  chromedriver                        0x0000000100dc2a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x0000000100e470f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888\n14  chromedriver                        0x0000000100dc2a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n15  chromedriver                        0x0000000100e0d738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n16  chromedriver                        0x0000000100a3bc74 chromedriver + 2751604\n17  chromedriver                        0x0000000100a4e030 chromedriver + 2826288\n18  chromedriver                        0x0000000100a339f4 chromedriver + 2718196\n19  chromedriver                        0x0000000100a4e8f8 chromedriver + 2828536\n20  chromedriver                        0x0000000100a270cc chromedriver + 2666700\n21  chromedriver                        0x0000000100a6ad44 chromedriver + 2944324\n22  chromedriver                        0x0000000100a6aeb8 chromedriver + 2944696\n23  chromedriver                        0x0000000100a7b850 chromedriver + 3012688\n24  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n25  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "castle-rock-chrysler-dodge-jeep-ram-castle-rock": {
@@ -949,16 +1010,24 @@
       "state": "CO",
       "zip": "80104",
       "address": "1520 S Wilcox St, Castle Rock, CO 80104",
-      "phone": null,
+      "phone": "(720) 735-0097",
       "website": "https://www.castlerockcdjr.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.castlerockcdjr.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:11:44Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 2
     },
     "castle-rock-ford-castle-rock": {
       "id": "castle-rock-ford-castle-rock",
@@ -968,16 +1037,22 @@
       "state": "CO",
       "zip": "80104",
       "address": "1404 S Wilcox St, Castle Rock, CO 80104",
-      "phone": null,
+      "phone": "(303) 468-9387",
       "website": "https://www.castlerockford.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.castlerockford.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:12:33Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "arapahoe-hyundai-centennial": {
       "id": "arapahoe-hyundai-centennial",
@@ -987,16 +1062,38 @@
       "state": "CO",
       "zip": "80112",
       "address": "9899 E Arapahoe Rd, Centennial, CO 80112",
-      "phone": null,
+      "phone": "(720) 728-1868",
       "website": "https://www.arapahoehyundai.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.arapahoehyundai.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.arapahoehyundai.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.arapahoehyundai.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:13:21Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 36
     },
     "arapahoe-kia-centennial": {
       "id": "arapahoe-kia-centennial",
@@ -1006,16 +1103,38 @@
       "state": "CO",
       "zip": "80112",
       "address": "9701 E. Arapahoe Road, Centennial, CO 80112",
-      "phone": null,
+      "phone": "(303) 874-2500",
       "website": "https://www.coloradokia.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.coloradokia.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.coloradokia.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.coloradokia.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:14:01Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 33
     },
     "autonation-dodge-ram-arapahoe-centennial": {
       "id": "autonation-dodge-ram-arapahoe-centennial",
@@ -1025,16 +1144,31 @@
       "state": "CO",
       "zip": "80112",
       "address": "10743 E Arapahoe Road, Centennial, CO 80112",
-      "phone": null,
+      "phone": "(303) 578-4712",
       "website": "https://www.autonationdodgeramarapahoe.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationdodgeramarapahoe.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.autonationdodgeramarapahoe.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:14:45Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 9
     },
     "autonation-subaru-arapahoe-centennial": {
       "id": "autonation-subaru-arapahoe-centennial",
@@ -1044,16 +1178,38 @@
       "state": "CO",
       "zip": "80112",
       "address": "9955 E Arapahoe Rd, Centennial, CO 80112",
-      "phone": null,
+      "phone": "(303) 578-6119",
       "website": "https://www.autonationsubaruarapahoe.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationsubaruarapahoe.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.autonationsubaruarapahoe.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.autonationsubaruarapahoe.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:16:10Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 47
     },
     "autonation-ford-arapahoe-centennial": {
       "id": "autonation-ford-arapahoe-centennial",
@@ -1063,16 +1219,38 @@
       "state": "CO",
       "zip": "80112",
       "address": "10039 E Arapahoe Rd, Centennial, CO 80112",
-      "phone": null,
+      "phone": "(303) 962-0260",
       "website": "https://www.autonationfordarapahoe.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationfordarapahoe.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.autonationfordarapahoe.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.autonationfordarapahoe.com/new-vehicles/hybrids-evs/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:15:33Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 8
     },
     "autonation-toyota-arapahoe-centennial": {
       "id": "autonation-toyota-arapahoe-centennial",
@@ -1088,8 +1266,8 @@
       "fetch_method": "selenium",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:17:14Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1101,7 +1279,7 @@
       "state": "CO",
       "zip": "80111",
       "address": "10401 E Arapahoe Rd, Centennial, CO 80111",
-      "phone": null,
+      "phone": "(720) 439-7973",
       "website": "https://www.echopark.com/",
       "active": true,
       "fetch_method": "selenium",
@@ -1116,8 +1294,8 @@
           "condition": "used"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:17:51Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1129,14 +1307,14 @@
       "state": "CO",
       "zip": "80112",
       "address": "12835 E Arapahoe Rd, Centennial, CO 80112",
-      "phone": null,
+      "phone": "(720) 397-9330",
       "website": "https://www.greenstatemotors.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:18:47Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1148,16 +1326,22 @@
       "state": "CO",
       "zip": "80111",
       "address": "6532 S Revere Pkwy, Centennial, CO 80111",
-      "phone": null,
+      "phone": "(303) 740-8065",
       "website": "https://www.hmbrown.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.hmbrown.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:19:32Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 11
     },
     "alpine-buick-gmc-south-colorado-springs": {
       "id": "alpine-buick-gmc-south-colorado-springs",
@@ -2091,8 +2275,8 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:20:38Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2104,14 +2288,14 @@
       "state": "CO",
       "zip": "80514",
       "address": "5900 Gateway Ct, Dacono, CO 80514",
-      "phone": null,
+      "phone": "(303) 243-5585",
       "website": "https://www.rickenbaughinfiniti.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:21:37Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2123,16 +2307,43 @@
       "state": "CO",
       "zip": "81416",
       "address": "750 Highway 92, Delta CO 81416",
-      "phone": null,
+      "phone": "(970) 874-4444",
       "website": "https://www.vistafordco.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.vistafordco.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.vistafordco.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.vistafordco.com/new-vehicles/hybrids-evs/",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.vistafordco.com/new-vehicles/suvs-crossovers/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:22:12Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "vista-toyota-delta-delta": {
       "id": "vista-toyota-delta-delta",
@@ -2142,16 +2353,43 @@
       "state": "CO",
       "zip": "81416",
       "address": "750 Highway 92, Delta CO 81416",
-      "phone": null,
+      "phone": "(970) 874-4444",
       "website": "https://www.vistatoyotaco.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.vistatoyotaco.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.vistatoyotaco.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.vistatoyotaco.com/new-vehicles/prius-plugin-hybrid/",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.vistatoyotaco.com/new-vehicles/rav4-plugin-hybrid/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:22:48Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 4
     },
     "alpine-nissan-of-denver-denver": {
       "id": "alpine-nissan-of-denver-denver",
@@ -2161,16 +2399,22 @@
       "state": "CO",
       "zip": "80234",
       "address": "2400 W 104th Ave, Denver, CO 80234",
-      "phone": null,
+      "phone": "(720) 689-5908",
       "website": "https://www.alpinenissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.alpinenissan.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:23:33Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "auto-mart-usa-denver": {
       "id": "auto-mart-usa-denver",
@@ -2186,9 +2430,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T19:30:18Z",
+      "last_status": "error",
+      "last_error": "Message: timeout: Timed out receiving message from renderer: -0.002\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x00000001004dbcc4 chromedriver + 3013828\n1   chromedriver                        0x000000010083db04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x00000001008327a0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102364\n3   chromedriver                        0x0000000100832588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n4   chromedriver                        0x0000000100830e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n5   chromedriver                        0x0000000100831324 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 97120\n6   chromedriver                        0x000000010083a4c8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 134404\n7   chromedriver                        0x000000010084724c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 187016\n8   chromedriver                        0x0000000100822a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n9   chromedriver                        0x00000001008318e8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 98596\n10  chromedriver                        0x0000000100847110 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 186700\n11  chromedriver                        0x00000001008a7088 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579780\n12  chromedriver                        0x0000000100822a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x000000010086d738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n14  chromedriver                        0x000000010049bc74 chromedriver + 2751604\n15  chromedriver                        0x00000001004ae030 chromedriver + 2826288\n16  chromedriver                        0x00000001004939f4 chromedriver + 2718196\n17  chromedriver                        0x00000001004ae8f8 chromedriver + 2828536\n18  chromedriver                        0x00000001004870cc chromedriver + 2666700\n19  chromedriver                        0x00000001004cad44 chromedriver + 2944324\n20  chromedriver                        0x00000001004caeb8 chromedriver + 2944696\n21  chromedriver                        0x00000001004db850 chromedriver + 3012688\n22  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n23  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "autonation-chevrolet-north-denver": {
@@ -2199,14 +2443,14 @@
       "state": "CO",
       "zip": "80221",
       "address": "7320 N Broadway, Denver, CO 80221",
-      "phone": null,
+      "phone": "(720) 836-7087",
       "website": "https://www.autonationchevroletnorth.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:31:50Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2218,14 +2462,14 @@
       "state": "CO",
       "zip": "80234",
       "address": "759 W. 104th Ave, Denver, CO 80234",
-      "phone": null,
+      "phone": "(720) 823-0902",
       "website": "https://www.autonationusa.com/dealership/denver-104.htm",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:33:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2237,16 +2481,27 @@
       "state": "CO",
       "zip": "80223",
       "address": "1207 S Platte River Drive, Denver, CO 80223",
-      "phone": null,
+      "phone": "(888) 286-1851",
       "website": "https://www.automotive-imports.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "overfuel",
+      "inventory_urls": [
+        {
+          "url": "https://www.automotive-imports.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://www.automotive-imports.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:30:48Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 6
     },
     "cherry-creek-automotive-denver": {
       "id": "cherry-creek-automotive-denver",
@@ -2256,14 +2511,14 @@
       "state": "CO",
       "zip": "80206",
       "address": "3620 East Colfax Ave, Denver, CO 80206",
-      "phone": null,
+      "phone": "(303) 388-8599",
       "website": "https://www.cherrycreekautomotive.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:33:57Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2275,14 +2530,14 @@
       "state": "CO",
       "zip": "80210",
       "address": "2526 S Broadway, Denver, CO 80210",
-      "phone": null,
+      "phone": "(303) 568-9143",
       "website": "https://www.donedealautomotiveinc.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:34:51Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2294,16 +2549,24 @@
       "state": "CO",
       "zip": "80246",
       "address": "1260 S. Colorado Blvd., Denver, CO 80246",
-      "phone": null,
+      "phone": "(720) 664-7691",
       "website": "https://www.emichkia.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.emichkia.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:35:38Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 4
     },
     "emich-volkswagen-denver": {
       "id": "emich-volkswagen-denver",
@@ -2313,14 +2576,14 @@
       "state": "CO",
       "zip": "80223",
       "address": "350 S Santa Fe Dr., Denver, CO 80223",
-      "phone": null,
+      "phone": "(877) 434-5729",
       "website": "https://www.emichvw.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:36:53Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2332,16 +2595,22 @@
       "state": "CO",
       "zip": "80222",
       "address": "4471 E Evans Ave, Denver, CO 80222",
-      "phone": null,
+      "phone": "(303) 584-6600",
       "website": "https://www.freewayforddenver.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.mikemarooneforddenver.com/new-inventory/index.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:37:55Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 14
     },
     "gifty-auto-sale-llc-denver": {
       "id": "gifty-auto-sale-llc-denver",
@@ -2351,14 +2620,14 @@
       "state": "CO",
       "zip": "80220",
       "address": "7940 E Colfax Ave, Denver, CO 80220",
-      "phone": null,
+      "phone": "(720) 951-9020",
       "website": "https://giftyautosales.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:38:54Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2370,14 +2639,14 @@
       "state": "CO",
       "zip": "80222",
       "address": "5650 E Evans Ave #109, Denver, CO 80222",
-      "phone": null,
+      "phone": "(988) 408-1349",
       "website": "https://kabulautosales.info/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:39:48Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2389,14 +2658,14 @@
       "state": "CO",
       "zip": "80223",
       "address": "2311 S Platte River Dr, Denver, CO 80223",
-      "phone": null,
+      "phone": "(844) 289-2635",
       "website": "https://www.coloradofleetandmobility.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:40:49Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2408,7 +2677,7 @@
       "state": "CO",
       "zip": "80221",
       "address": "7300 Broadway, Denver CO 80221",
-      "phone": null,
+      "phone": "(720) 506-1518",
       "website": "https://www.themountainhyundai.com/",
       "active": true,
       "fetch_method": "auto",
