@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "last_updated": "2026-12-18T17:43:29Z",
+    "last_updated": "2026-12-18T17:52:35Z",
     "total_vehicles": 4,
-    "dealers_scraped": 3,
+    "dealers_scraped": 6,
     "dealers_with_vehicles": 2,
     "vxc_price_cap": 80000
   },
@@ -15,7 +15,7 @@
       "phone": "(719) 359-9394",
       "website": "https://www.alpinebuickgmcsouth.com/",
       "fetch_method_used": "selenium",
-      "scraped_at": "2026-12-18T17:42:16Z",
+      "scraped_at": "2026-12-18T17:50:16Z",
       "vehicle_count": 2,
       "error": null
     },
@@ -27,7 +27,7 @@
       "phone": "(719) 575-7830",
       "website": "https://www.audicoloradosprings.com/",
       "fetch_method_used": "selenium",
-      "scraped_at": "2026-12-18T17:43:03Z",
+      "scraped_at": "2026-12-18T17:50:49Z",
       "vehicle_count": 2,
       "error": null
     },
@@ -39,7 +39,43 @@
       "phone": "(844) 876-6968",
       "website": "https://www.autonationacuracoloradosprings.com/",
       "fetch_method_used": "selenium",
-      "scraped_at": "2026-12-18T17:43:29Z",
+      "scraped_at": "2026-12-18T17:50:59Z",
+      "vehicle_count": 0,
+      "error": null
+    },
+    "bob-penkhus-mazda-at-powers-colorado-springs": {
+      "dealer_id": "bob-penkhus-mazda-at-powers-colorado-springs",
+      "dealer_name": "Bob Penkhus Mazda at Powers",
+      "city": "Colorado Springs",
+      "address": "7455 Test Dr, Colorado Springs, CO 80923",
+      "phone": "(719) 785-9666",
+      "website": "https://www.bobpenkhusmazdaatpowers.com/",
+      "fetch_method_used": "requests",
+      "scraped_at": "2026-12-18T17:51:31Z",
+      "vehicle_count": 0,
+      "error": null
+    },
+    "bob-penkhus-volkswagen-inc-colorado-springs": {
+      "dealer_id": "bob-penkhus-volkswagen-inc-colorado-springs",
+      "dealer_name": "Bob Penkhus Volkswagen Inc",
+      "city": "Colorado Springs",
+      "address": "1101 Motor City Dr, Colorado Springs, CO 80905",
+      "phone": "(719) 473-7283",
+      "website": "https://www.bobpenkhusvw.com/",
+      "fetch_method_used": "requests",
+      "scraped_at": "2026-12-18T17:52:03Z",
+      "vehicle_count": 0,
+      "error": null
+    },
+    "bob-penkhus-volvo-mazda-inc-colorado-springs": {
+      "dealer_id": "bob-penkhus-volvo-mazda-inc-colorado-springs",
+      "dealer_name": "Bob Penkhus Volvo Mazda Inc",
+      "city": "Colorado Springs",
+      "address": "1101 Motor City Dr, Colorado Springs, CO 80905",
+      "phone": "(719) 622-7800",
+      "website": "https://www.bobpenkhusvolvocars.com/",
+      "fetch_method_used": "requests",
+      "scraped_at": "2026-12-18T17:52:35Z",
       "vehicle_count": 0,
       "error": null
     }
@@ -70,7 +106,7 @@
       "drivetrain": "4WD",
       "image_url": "https://www.alpinebuickgmcsouth.com/inventoryphotos/17102/jn1df0bb2rm730418/ip/1.jpg?timestamp=2026-12-12T07:32:34Z&bg-color=FFFFFF&width=300",
       "vxc_price_eligible": null,
-      "scraped_at": "2026-12-18T17:41:50Z"
+      "scraped_at": "2026-12-18T17:50:16Z"
     },
     {
       "id": "KNDAFFS55R6036176",
@@ -97,7 +133,7 @@
       "drivetrain": "4WD",
       "image_url": "https://www.alpinebuickgmcsouth.com/inventoryphotos/17102/kndaffs55r6036176/ip/1.jpg?timestamp=2026-10-24T06:05:53Z&bg-color=FFFFFF&width=300",
       "vxc_price_eligible": null,
-      "scraped_at": "2026-12-18T17:41:50Z"
+      "scraped_at": "2026-12-18T17:50:16Z"
     },
     {
       "id": "WA1G2AFY9P2133117",
@@ -109,11 +145,11 @@
       "dealer_phone": "(719) 575-7830",
       "dealer_website": "https://www.audicoloradosprings.com/",
       "url": "https://www.audicoloradosprings.com/en/inventory/vehicle/?isdealer&market=usuc&vehicleId=WA1G2AFY9P2133117",
-      "title": "Stock #: A226290A VIN: WA1G2AFY9P2133117 At dealer * 2023 Audi Q5 TFSI e Plug-in Hybrid Premium 55 T",
+      "title": "2023 Audi Q5 TFSI e Plug-in Hybrid Premium 55 TFSI",
       "year": 2023,
       "make": "Audi",
       "model": "Q5",
-      "trim": "TFSI e Plug-in Hybrid Premium 55 T",
+      "trim": "TFSI e Plug-in Hybrid Premium 55 TFSI",
       "condition": "Used",
       "fuel_type": "PHEV",
       "price": 32699,
@@ -124,7 +160,7 @@
       "drivetrain": null,
       "image_url": "https://vtpimages.audi.com/carimg2/2528/4814622528.jpg?im=Resize,width=640,height=480",
       "vxc_price_eligible": true,
-      "scraped_at": "2026-12-18T17:43:03Z"
+      "scraped_at": "2026-12-18T17:50:48Z"
     },
     {
       "id": "WA1E2AFY8R2139291",
@@ -136,11 +172,11 @@
       "dealer_phone": "(719) 575-7830",
       "dealer_website": "https://www.audicoloradosprings.com/",
       "url": "https://www.audicoloradosprings.com/en/inventory/vehicle/?isdealer&market=usuc&vehicleId=WA1E2AFY8R2139291",
-      "title": "Stock #: A25514 VIN: WA1E2AFY8R2139291 At dealer * 2024 Audi Q5 TFSI e Plug-in Hybrid Premium Plus 5",
+      "title": "2024 Audi Q5 TFSI e Plug-in Hybrid Premium Plus 55 TFSI",
       "year": 2024,
       "make": "Audi",
       "model": "Q5",
-      "trim": "TFSI e Plug-in Hybrid Premium Plus 5",
+      "trim": "TFSI e Plug-in Hybrid Premium Plus 55 TFSI",
       "condition": "Used",
       "fuel_type": "PHEV",
       "price": 37999,
@@ -151,7 +187,7 @@
       "drivetrain": null,
       "image_url": "https://vtpimages.audi.com/carimg2/2321/4863342321.jpg?im=Resize,width=640,height=480",
       "vxc_price_eligible": true,
-      "scraped_at": "2026-12-18T17:43:03Z"
+      "scraped_at": "2026-12-18T17:50:49Z"
     }
   ]
 }

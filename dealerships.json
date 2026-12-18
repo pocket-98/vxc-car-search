@@ -2,7 +2,7 @@
   "metadata": {
     "source_url": "https://drive.google.com/file/d/1G-nzeJoPgiBLMnGAeZNzFGHpmBbSRfVzNkSfIdHf8dg/view",
     "csv_export_url": "https://docs.google.com/spreadsheets/d/1G-nzeJoPgiBLMnGAeZNzFGHpmBbSRfVzNkSfIdHf8dg/export?format=csv",
-    "last_checked": "2026-12-18T17:41:42Z",
+    "last_checked": "2026-12-18T17:50:08Z",
     "last_updated": "2026-12-18T17:41:22Z",
     "sheet_sha256": "c746395e75687e5a20774aa6ce919d0f8cb0353334b6bf71994eb70b9b6bbc3a",
     "total_dealers": 240,
@@ -951,7 +951,7 @@
           "condition": "all"
         }
       ],
-      "last_scraped": "2026-12-18T17:42:16Z",
+      "last_scraped": "2026-12-18T17:50:16Z",
       "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 2
@@ -981,7 +981,7 @@
           "condition": "used"
         }
       ],
-      "last_scraped": "2026-12-18T17:43:03Z",
+      "last_scraped": "2026-12-18T17:50:49Z",
       "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 2
@@ -1015,7 +1015,7 @@
           "condition": "all"
         }
       ],
-      "last_scraped": "2026-12-18T17:43:29Z",
+      "last_scraped": "2026-12-18T17:50:59Z",
       "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
@@ -1028,7 +1028,7 @@
       "state": "CO",
       "zip": "80923",
       "address": "7455 Test Dr, Colorado Springs, CO 80923",
-      "phone": null,
+      "phone": "(719) 785-9666",
       "website": "https://www.bobpenkhusmazdaatpowers.com/",
       "active": true,
       "fetch_method": "auto",
@@ -1049,8 +1049,8 @@
           "condition": "all"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T17:51:31Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1062,7 +1062,7 @@
       "state": "CO",
       "zip": "80905",
       "address": "1101 Motor City Dr, Colorado Springs, CO 80905",
-      "phone": null,
+      "phone": "(719) 473-7283",
       "website": "https://www.bobpenkhusvw.com/",
       "active": true,
       "fetch_method": "auto",
@@ -1083,8 +1083,8 @@
           "condition": "all"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T17:52:03Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1096,7 +1096,7 @@
       "state": "CO",
       "zip": "80905",
       "address": "1101 Motor City Dr, Colorado Springs, CO 80905",
-      "phone": null,
+      "phone": "(719) 622-7800",
       "website": "https://www.bobpenkhusvolvocars.com/",
       "active": true,
       "fetch_method": "auto",
@@ -1117,8 +1117,8 @@
           "condition": "all"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T17:52:35Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
