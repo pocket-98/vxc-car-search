@@ -1130,16 +1130,43 @@
       "state": "CO",
       "zip": "80905",
       "address": "670 Automotive Drive, Colorado Springs, CO 80905",
-      "phone": null,
+      "phone": "(719) 208-4595",
       "website": "https://www.danielslong.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.danielslong.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.danielslong.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.danielslong.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.danielslong.com/new-inventory/index.htm?normalFuelType=Electric",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T17:53:10Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 48
     },
     "echo-park-colorado-springs-colorado-springs": {
       "id": "echo-park-colorado-springs-colorado-springs",
@@ -1149,7 +1176,7 @@
       "state": "CO",
       "zip": "80920",
       "address": "1626 Jamboree Drive, Colorado Springs, CO 80920",
-      "phone": null,
+      "phone": "(616) 390-4304",
       "website": "https://www.echopark.com/",
       "active": true,
       "fetch_method": "selenium",
@@ -1164,8 +1191,8 @@
           "condition": "used"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T17:53:41Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1177,16 +1204,22 @@
       "state": "CO",
       "zip": "80920",
       "address": "1560 Auto Mall Loop, Colorado Springs, CO 80920",
-      "phone": null,
+      "phone": "(719) 785-6100",
       "website": "https://www.faricykia.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.faricykia.com/new-vehicles/sorento-plug-in-hybrid/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T17:54:47Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "genesis-of-colorado-springs-colorado-springs": {
       "id": "genesis-of-colorado-springs-colorado-springs",
@@ -1196,14 +1229,14 @@
       "state": "CO",
       "zip": "80920",
       "address": "1540 Auto Mall Loop, Colorado Springs, CO 80920",
-      "phone": null,
+      "phone": "(719) 722-2330",
       "website": "https://www.genesisofcoloradosprings.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T17:55:55Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1215,14 +1248,14 @@
       "state": "CO",
       "zip": "80915",
       "address": "1340 Ainsworth St, Colorado Springs, CO 80915",
-      "phone": null,
+      "phone": "(719) 377-3265",
       "website": "https://www.byridercoloradosprings.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T17:57:03Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1234,16 +1267,31 @@
       "state": "CO",
       "zip": "80923",
       "address": "4912 Carrera Pt, Colorado Springs, CO 80923",
-      "phone": null,
+      "phone": "(719) 471-0100",
       "website": "https://www.lakesideautobrokers.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.lakesideautobrokers.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.lakesideautobrokers.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T17:57:33Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "mccloskey-isuzu-colorado-springs": {
       "id": "mccloskey-isuzu-colorado-springs",
@@ -1253,16 +1301,27 @@
       "state": "CO",
       "zip": "80918",
       "address": "6710 N Academy Blvd., Colorado Springs, CO 80918",
-      "phone": null,
+      "phone": "(719) 685-7010",
       "website": "https://bigjoeauto.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "overfuel",
+      "inventory_urls": [
+        {
+          "url": "https://bigjoeauto.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://bigjoeauto.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T17:58:03Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 10
     },
     "mccloskey-motors-inc-colorado-springs": {
       "id": "mccloskey-motors-inc-colorado-springs",
@@ -1272,16 +1331,27 @@
       "state": "CO",
       "zip": "80918",
       "address": "5515 N Academy Blvd, Colorado Springs, CO 80918",
-      "phone": null,
+      "phone": "(719) 685-7010",
       "website": "https://bigjoetrucktown.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "overfuel",
+      "inventory_urls": [
+        {
+          "url": "https://bigjoetrucktown.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://bigjoetrucktown.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T17:58:33Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 10
     },
     "mercedes-benz-of-colorado-springs-colorado-springs": {
       "id": "mercedes-benz-of-colorado-springs-colorado-springs",
@@ -1291,10 +1361,10 @@
       "state": "CO",
       "zip": "80905",
       "address": "730 Automotive Drive, Colorado Springs, CO 80905",
-      "phone": null,
+      "phone": "(719) 639-2268",
       "website": "https://www.benzcoloradosprings.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "dealer.com",
       "inventory_urls": [
         {
@@ -1312,10 +1382,10 @@
           "condition": "all"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T17:59:00Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 33
     },
     "mike-maroone-chevrolet-north-colorado-springs": {
       "id": "mike-maroone-chevrolet-north-colorado-springs",
@@ -1325,16 +1395,36 @@
       "state": "CO",
       "zip": "80920",
       "address": "1570 Auto Mall Loop, Colorado Springs, CO 80920",
-      "phone": null,
+      "phone": "(719) 888-5533",
       "website": "https://mikemaroonechevroletnorth.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://mikemaroonechevroletnorth.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://mikemaroonechevroletnorth.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.mikemaroonechevroletnorth.com/new-inventory/electric.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T17:59:39Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 37
     },
     "mike-maroone-chevrolet-south-colorado-springs": {
       "id": "mike-maroone-chevrolet-south-colorado-springs",
@@ -1344,14 +1434,14 @@
       "state": "CO",
       "zip": "80909",
       "address": "230 N Academy Blvd, Colorado Springs, CO 80909",
-      "phone": null,
+      "phone": "(720) 961-0995",
       "website": "https://www.mikemaroonecolorado.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:01:02Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1363,16 +1453,31 @@
       "state": "CO",
       "zip": "80910",
       "address": "1103 Academy Park Loop, Colorado Springs, CO 80910",
-      "phone": null,
+      "phone": "(719) 888-2995",
       "website": "https://www.mikemaroonehonda.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.mikemaroonehonda.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikemaroonehonda.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:01:37Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 28
     },
     "mike-maroone-volkswagen-colorado-springs": {
       "id": "mike-maroone-volkswagen-colorado-springs",
@@ -1388,9 +1493,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T18:05:48Z",
+      "last_status": "error",
+      "last_error": "Message: timeout: Timed out receiving message from renderer: 30.000\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x00000001027ebcc4 chromedriver + 3013828\n1   chromedriver                        0x0000000102b4db04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x0000000102b427a0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102364\n3   chromedriver                        0x0000000102b42588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n4   chromedriver                        0x0000000102b40e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n5   chromedriver                        0x0000000102b411fc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 96824\n6   chromedriver                        0x0000000102b507f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 159792\n7   chromedriver                        0x0000000102bb76b4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581360\n8   chromedriver                        0x0000000102b32a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n9   chromedriver                        0x0000000102bb70f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888\n10  chromedriver                        0x0000000102b32a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n11  chromedriver                        0x0000000102b7d738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n12  chromedriver                        0x00000001027abc74 chromedriver + 2751604\n13  chromedriver                        0x00000001027be030 chromedriver + 2826288\n14  chromedriver                        0x00000001027a39f4 chromedriver + 2718196\n15  chromedriver                        0x00000001027be8f8 chromedriver + 2828536\n16  chromedriver                        0x00000001027970cc chromedriver + 2666700\n17  chromedriver                        0x00000001027dad44 chromedriver + 2944324\n18  chromedriver                        0x00000001027daeb8 chromedriver + 2944696\n19  chromedriver                        0x00000001027eb850 chromedriver + 3012688\n20  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n21  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "peak-kia-colorado-springs-colorado-springs": {
@@ -1401,16 +1506,22 @@
       "state": "CO",
       "zip": "80920",
       "address": "1560 Auto Mall Loop, Colorado Springs, CO 80920",
-      "phone": null,
+      "phone": "(719) 785-6100",
       "website": "https://www.peakkiacoloradosprings.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.faricykia.com/new-vehicles/sorento-plug-in-hybrid/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:06:49Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "phil-long-ford-colorado-springs": {
       "id": "phil-long-ford-colorado-springs",
@@ -1420,7 +1531,7 @@
       "state": "CO",
       "zip": "80905",
       "address": "1212 Motor City Drive, Colorado Springs, CO 80905",
-      "phone": null,
+      "phone": "(855) 349-0694",
       "website": "https://www.fordmotorcity.com/",
       "active": true,
       "fetch_method": "selenium",
@@ -1441,10 +1552,10 @@
           "condition": "all"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:07:16Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 30
     },
     "phil-long-ford-of-chapel-hills-colorado-springs": {
       "id": "phil-long-ford-of-chapel-hills-colorado-springs",
@@ -1454,7 +1565,7 @@
       "state": "CO",
       "zip": "80920",
       "address": "1565 Auto Mall Loop, Colorado Springs, CO 80920",
-      "phone": null,
+      "phone": "(888) 695-4047",
       "website": "https://www.phillongford.com/",
       "active": true,
       "fetch_method": "selenium",
@@ -1475,10 +1586,10 @@
           "condition": "all"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:07:44Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 30
     },
     "phil-long-hyundai-of-motor-city-colorado-springs": {
       "id": "phil-long-hyundai-of-motor-city-colorado-springs",
@@ -1488,7 +1599,7 @@
       "state": "CO",
       "zip": "80905",
       "address": "170 W Motor Way, Colorado Springs, CO 80905",
-      "phone": null,
+      "phone": "(719) 387-9977",
       "website": "https://www.hyundaicoloradosprings.com/",
       "active": true,
       "fetch_method": "selenium",
@@ -1509,10 +1620,10 @@
           "condition": "all"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:08:10Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 30
     },
     "red-noland-cadillac-colorado-springs": {
       "id": "red-noland-cadillac-colorado-springs",
@@ -1522,16 +1633,43 @@
       "state": "CO",
       "zip": "80905",
       "address": "990 Motor City Dr, Colorado Springs, CO 80905",
-      "phone": null,
+      "phone": "(719) 896-2743",
       "website": "https://www.rednolandcadillac.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "dealerinspire",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.rednolandcadillac.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.rednolandcadillac.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.rednolandcadillac.com/new-inventory/index.htm?normalFuelType=Electric",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.rednolandcadillac.com/new-inventory/index.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:08:54Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 22
     },
     "springs-auto-sales-colorado-springs": {
       "id": "springs-auto-sales-colorado-springs",
@@ -1541,14 +1679,14 @@
       "state": "CO",
       "zip": "80909",
       "address": "232 N Circle Dr, Colorado Springs, CO 80909",
-      "phone": null,
+      "phone": "(719) 473-4700",
       "website": "https://www.springsautosales.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealercenter",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:10:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -1560,16 +1698,43 @@
       "state": "CO",
       "zip": "80915",
       "address": "925 N Powers Blvd, Colorado Springs, CO 80915",
-      "phone": null,
+      "phone": "(719) 477-0900",
       "website": "https://www.springsautomotivegroup.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.springsautomotivegroup.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.springsautomotivegroup.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.springsautomotivegroup.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.springsautomotivegroup.com/used-inventory/index.htm?promotionId=660ef67a1e1e2b1675519803",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:10:33Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 17
     },
     "tesla-colorado-springs": {
       "id": "tesla-colorado-springs",
@@ -1622,9 +1787,9 @@
           "condition": "new"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T18:10:56Z",
+      "last_status": "error",
+      "last_error": "Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception\nStacktrace:\n0   chromedriver                        0x00000001027ebcc4 chromedriver + 3013828\n1   chromedriver                        0x0000000102b4d9ac __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 147944\n2   chromedriver                        0x0000000102b7cd64 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 341408\n3   chromedriver                        0x000000010252871c chromedriver + 116508\n4   chromedriver                        0x0000000102b9c608 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 470596\n5   chromedriver                        0x0000000102b9bff8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 469044\n6   chromedriver                        0x0000000102b2db7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 17336\n7   chromedriver                        0x0000000102b2e0b0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 18668\n8   chromedriver                        0x0000000102b2e578 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 19892\n9   chromedriver                        0x00000001027abc74 chromedriver + 2751604\n10  chromedriver                        0x00000001027be030 chromedriver + 2826288\n11  chromedriver                        0x00000001027a39f4 chromedriver + 2718196\n12  chromedriver                        0x00000001027be8f8 chromedriver + 2828536\n13  chromedriver                        0x00000001027970cc chromedriver + 2666700\n14  chromedriver                        0x0000000102b2d754 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 16272\n15  chromedriver                        0x0000000102524bec chromedriver + 101356\n16  dyld                                0x00000001845a14e0 start + 6988\n",
       "last_vehicle_count": 0
     },
     "the-faricy-boys-colorado-springs": {
@@ -1641,9 +1806,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T18:10:57Z",
+      "last_status": "error",
+      "last_error": "Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception\nStacktrace:\n0   chromedriver                        0x00000001027ebcc4 chromedriver + 3013828\n1   chromedriver                        0x0000000102b4d9ac __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 147944\n2   chromedriver                        0x0000000102b7cd64 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 341408\n3   chromedriver                        0x000000010252871c chromedriver + 116508\n4   chromedriver                        0x0000000102b9c608 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 470596\n5   chromedriver                        0x0000000102b9bff8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 469044\n6   chromedriver                        0x0000000102b2db7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 17336\n7   chromedriver                        0x0000000102b2e0b0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 18668\n8   chromedriver                        0x0000000102b2e578 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 19892\n9   chromedriver                        0x00000001027abc74 chromedriver + 2751604\n10  chromedriver                        0x00000001027be030 chromedriver + 2826288\n11  chromedriver                        0x00000001027a39f4 chromedriver + 2718196\n12  chromedriver                        0x00000001027be8f8 chromedriver + 2828536\n13  chromedriver                        0x00000001027970cc chromedriver + 2666700\n14  chromedriver                        0x0000000102b2d754 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 16272\n15  chromedriver                        0x0000000102524bec chromedriver + 101356\n16  dyld                                0x00000001845a14e0 start + 6988\n",
       "last_vehicle_count": 0
     },
     "toyota-of-colorado-springs-colorado-springs": {
@@ -1677,9 +1842,9 @@
           "condition": "used"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T18:10:57Z",
+      "last_status": "error",
+      "last_error": "Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception\nStacktrace:\n0   chromedriver                        0x00000001027ebcc4 chromedriver + 3013828\n1   chromedriver                        0x0000000102b4d9ac __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 147944\n2   chromedriver                        0x0000000102b7cd64 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 341408\n3   chromedriver                        0x000000010252871c chromedriver + 116508\n4   chromedriver                        0x0000000102b9c608 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 470596\n5   chromedriver                        0x0000000102b9bff8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 469044\n6   chromedriver                        0x0000000102b2db7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 17336\n7   chromedriver                        0x0000000102b2e0b0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 18668\n8   chromedriver                        0x0000000102b2e578 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 19892\n9   chromedriver                        0x00000001027abc74 chromedriver + 2751604\n10  chromedriver                        0x00000001027be030 chromedriver + 2826288\n11  chromedriver                        0x00000001027a39f4 chromedriver + 2718196\n12  chromedriver                        0x00000001027be8f8 chromedriver + 2828536\n13  chromedriver                        0x00000001027970cc chromedriver + 2666700\n14  chromedriver                        0x0000000102b2d754 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 16272\n15  chromedriver                        0x0000000102524bec chromedriver + 101356\n16  dyld                                0x00000001845a14e0 start + 6988\n",
       "last_vehicle_count": 0
     },
     "truwest-cdjr-cortez": {
