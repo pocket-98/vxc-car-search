@@ -355,6 +355,7 @@ def render_inventory_html(
     default_city: str = "Colorado Springs",
     query_params: Optional[Dict[str, str]] = None,
     flash_message: str = "",
+    serve_only: bool = False,
 ) -> str:
     """Render the complete HTML5 + CSS dashboard with zero JavaScript."""
     qp = query_params or {}
@@ -394,7 +395,7 @@ def render_inventory_html(
 
     # Banner for background scrape progress or flash message.
     banner_html = ""
-    if scrape_status.get("running"):
+    if not serve_only and scrape_status.get("running"):
         banner_html = f"""
         <div class="status-banner">
           <div>
@@ -424,10 +425,15 @@ def render_inventory_html(
 
     # Main vehicle listing output
     if not filtered:
-        listings_html = """
+        empty_hint = (
+            "Try widening your filters to view cached EV/PHEV listings."
+            if serve_only
+            else "If a scrape is currently running, reload in a moment. Otherwise try widening your filters or click <strong>Refresh Inventory</strong> above."
+        )
+        listings_html = f"""
         <div class="empty-state">
-          <h3>No matching EV or PHEV vehicles found yet</h3>
-          <p>If a scrape is currently running, reload in a moment. Otherwise try widening your filters or click <strong>Refresh Inventory</strong> above.</p>
+          <h3>No matching EV or PHEV vehicles found</h3>
+          <p>{empty_hint}</p>
         </div>
         """
     elif view_mode == "grouped":
@@ -495,6 +501,19 @@ def render_inventory_html(
     dealers_ttl = dealers_db.get("metadata", {}).get("update_interval_hours", DEFAULT_UPDATE_INTERVAL_HOURS)
 
     refresh_city = city_q if city_q else default_city
+    header_actions_html = ""
+    if not serve_only:
+        header_actions_html = f"""
+      <div class="actions">
+        <form method="POST" action="/sync-dealers">
+          <input type="hidden" name="city" value="{_escape(city_q)}">
+          <button class="btn" type="submit">Sync VXC Spreadsheet</button>
+        </form>
+        <form method="POST" action="/refresh">
+          <input type="hidden" name="city" value="{_escape(refresh_city)}">
+          <button class="btn btn-primary" type="submit">Refresh Inventory ({_escape(refresh_city)})</button>
+        </form>
+      </div>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -510,17 +529,7 @@ def render_inventory_html(
       <div class="brand">
         <h1>VXC Car Search</h1>
         <p>Vehicle Exchange Colorado &mdash; Participating Dealership EV &amp; PHEV Inventory</p>
-      </div>
-      <div class="actions">
-        <form method="POST" action="/sync-dealers">
-          <input type="hidden" name="city" value="{_escape(city_q)}">
-          <button class="btn" type="submit">Sync VXC Spreadsheet</button>
-        </form>
-        <form method="POST" action="/refresh">
-          <input type="hidden" name="city" value="{_escape(refresh_city)}">
-          <button class="btn btn-primary" type="submit">Refresh Inventory ({_escape(refresh_city)})</button>
-        </form>
-      </div>
+      </div>{header_actions_html}
     </header>
 
     {banner_html}
@@ -657,6 +666,7 @@ def make_request_handler(
     default_city: str,
     allow_selenium: bool,
     max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
+    serve_only: bool = False,
     dealerships_path: str = DEALERSHIPS_PATH,
     vehicles_path: str = VEHICLES_PATH,
 ):
@@ -708,6 +718,7 @@ def make_request_handler(
                     default_city=default_city,
                     query_params=qp,
                     flash_message=flash,
+                    serve_only=serve_only,
                 )
                 self._send_bytes(page.encode("utf-8"), "text/html; charset=utf-8")
                 return
@@ -716,6 +727,14 @@ def make_request_handler(
 
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
+            if serve_only and parsed.path in ("/sync-dealers", "/refresh"):
+                self._send_bytes(
+                    b"Read-only mode (--serve-only): syncing and refreshing are disabled.",
+                    "text/plain; charset=utf-8",
+                    status=403,
+                )
+                return
+
             length = int(self.headers.get("Content-Length", "0") or 0)
             body = self.rfile.read(length).decode("utf-8", errors="replace") if length > 0 else ""
             form = {k: v[0] for k, v in parse_qs(body).items() if v}
@@ -805,6 +824,7 @@ def start_server(
     default_city: str = "Colorado Springs",
     allow_selenium: bool = True,
     max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
+    serve_only: bool = False,
     dealerships_path: str = DEALERSHIPS_PATH,
     vehicles_path: str = VEHICLES_PATH,
 ) -> None:
@@ -813,6 +833,7 @@ def start_server(
         default_city=default_city,
         allow_selenium=allow_selenium,
         max_age_hours=max_age_hours,
+        serve_only=serve_only,
         dealerships_path=dealerships_path,
         vehicles_path=vehicles_path,
     )
@@ -947,6 +968,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         default_city=display_city,
         allow_selenium=allow_selenium,
         max_age_hours=args.max_age_hours,
+        serve_only=args.serve_only,
     )
     return 0
 

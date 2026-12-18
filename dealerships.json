@@ -280,8 +280,8 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:49:58Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -293,16 +293,43 @@
       "state": "CO",
       "zip": "80012",
       "address": "150 S. Havana Street, Aurora, CO 80012",
-      "phone": null,
+      "phone": "(720) 683-0065",
       "website": "https://schompford.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://schompford.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://schompford.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.schompford.com/pre-owned-ev-inventory",
+          "params": {},
+          "condition": "used"
+        },
+        {
+          "url": "https://www.schompford.com/new-ev-inventory",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:50:36Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 27
     },
     "schomp-hyundai-aurora": {
       "id": "schomp-hyundai-aurora",
@@ -312,16 +339,27 @@
       "state": "CO",
       "zip": "80010",
       "address": "100 Havana Street, Aurora, CO 80010",
-      "phone": null,
+      "phone": "(720) 863-7226",
       "website": "https://schomphyundai.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://schomphyundai.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://schomphyundai.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:51:09Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 30
     },
     "schomp-subaru-aurora": {
       "id": "schomp-subaru-aurora",
@@ -331,16 +369,27 @@
       "state": "CO",
       "zip": "80012",
       "address": "580 S. Havana Street, Aurora, CO 80012",
-      "phone": null,
+      "phone": "(720) 863-7376",
       "website": "https://schompsubaru.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://schompsubaru.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://schompsubaru.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:51:55Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 9
     },
     "shortline-automotive-inc-shortline-buick-gmc-aurora": {
       "id": "shortline-automotive-inc-shortline-buick-gmc-aurora",
@@ -350,16 +399,29 @@
       "state": "CO",
       "zip": "80012",
       "address": "1301 S. Havana St, Aurora, CO 80012",
-      "phone": null,
+      "phone": "(303) 945-3628",
       "website": "https://www.shortlinebuickgmc.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.shortlinebuickgmc.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.shortlinebuickgmc.com/searchused.aspx",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:52:26Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "signature-auto-imports-aurora": {
       "id": "signature-auto-imports-aurora",
@@ -375,9 +437,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T18:52:27Z",
+      "last_status": "error",
+      "last_error": "Message: unknown error: net::ERR_NAME_NOT_RESOLVED\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x0000000102683cc4 chromedriver + 3013828\n1   chromedriver                        0x00000001029e5b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x00000001029e3bb0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 140268\n3   chromedriver                        0x00000001029da92c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102760\n4   chromedriver                        0x00000001029dbb1c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 107352\n5   chromedriver                        0x00000001029dac6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 103592\n6   chromedriver                        0x00000001029da7f0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102444\n7   chromedriver                        0x00000001029da588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n8   chromedriver                        0x00000001029d8e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n9   chromedriver                        0x00000001029d91fc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 96824\n10  chromedriver                        0x00000001029e87f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 159792\n11  chromedriver                        0x0000000102a4f6b4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581360\n12  chromedriver                        0x00000001029caa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x0000000102a4f0f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888\n14  chromedriver                        0x00000001029caa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n15  chromedriver                        0x0000000102a15738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n16  chromedriver                        0x0000000102643c74 chromedriver + 2751604\n17  chromedriver                        0x0000000102656030 chromedriver + 2826288\n18  chromedriver                        0x000000010263b9f4 chromedriver + 2718196\n19  chromedriver                        0x00000001026568f8 chromedriver + 2828536\n20  chromedriver                        0x000000010262f0cc chromedriver + 2666700\n21  chromedriver                        0x0000000102672d44 chromedriver + 2944324\n22  chromedriver                        0x0000000102672eb8 chromedriver + 2944696\n23  chromedriver                        0x0000000102683850 chromedriver + 3012688\n24  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n25  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "tesla-aurora": {
@@ -431,8 +493,8 @@
           "condition": "new"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:53:34Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -444,16 +506,36 @@
       "state": "CO",
       "zip": "80012",
       "address": "780 S Havana St, Aurora, CO 80012",
-      "phone": null,
+      "phone": "(303) 341-7330",
       "website": "https://www.tynansnissanaurora.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.tynansnissanaurora.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.tynansnissanaurora.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.tynansnissanaurora.com/new-vehicles/electric/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:54:12Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 20
     },
     "tynan-s-volkswagen-inc-aurora": {
       "id": "tynan-s-volkswagen-inc-aurora",
@@ -463,14 +545,14 @@
       "state": "CO",
       "zip": "80012",
       "address": "700 S Havana St, Aurora, CO 80012",
-      "phone": null,
+      "phone": "(303) 343-8180",
       "website": "https://www.tynansvolkswagen.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:55:58Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -482,14 +564,14 @@
       "state": "CO",
       "zip": "80303",
       "address": "5550 Arapahoe Ave, Boulder, CO 80303",
-      "phone": null,
+      "phone": "(720) 513-2427",
       "website": "https://www.boulderh.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:56:53Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -501,16 +583,22 @@
       "state": "CO",
       "zip": "80301",
       "address": "2285 28th St, Boulder, CO 80301",
-      "phone": null,
+      "phone": "(303) 443-8110",
       "website": "https://www.bouldernissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.bouldernissan.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:57:39Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 11
     },
     "corwin-toyota-boulder-boulder": {
       "id": "corwin-toyota-boulder-boulder",
@@ -520,16 +608,38 @@
       "state": "CO",
       "zip": "80301",
       "address": "2465 48th Ct, Boulder, CO 80301",
-      "phone": null,
+      "phone": "(720) 907-0926",
       "website": "https://www.corwintoyotaboulder.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.corwintoyotaboulder.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.corwintoyotaboulder.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.corwintoyotaboulder.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:58:18Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 35
     },
     "emich-volkswagen-of-boulder-boulder": {
       "id": "emich-volkswagen-of-boulder-boulder",
@@ -539,16 +649,22 @@
       "state": "CO",
       "zip": "80301",
       "address": "2470 49th Street, Boulder, CO 80301",
-      "phone": null,
+      "phone": "(303) 440-8419",
       "website": "https://www.emichvwofboulder.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.emichvwofboulder.com/id-4-inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:59:23Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "fisher-honda-boulder": {
       "id": "fisher-honda-boulder",
@@ -558,16 +674,22 @@
       "state": "CO",
       "zip": "80303",
       "address": "6025 Arapahoe Rd, Boulder, CO 80303",
-      "phone": null,
+      "phone": "(303) 245-6417",
       "website": "https://www.fisherhonda.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.fisherhonda.com/new-vehicles/electric-hybrid/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:00:22Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 5
     },
     "flatirons-subaru-boulder": {
       "id": "flatirons-subaru-boulder",
@@ -577,16 +699,24 @@
       "state": "CO",
       "zip": "80303",
       "address": "5995 Arapahoe Ave, Boulder, CO 80303",
-      "phone": null,
+      "phone": "(303) 785-7597",
       "website": "https://www.flatironssubaru.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.flatironssubaru.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:00:55Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 4
     },
     "mike-maroone-cadillac-boulder": {
       "id": "mike-maroone-cadillac-boulder",
@@ -596,16 +726,38 @@
       "state": "CO",
       "zip": "80301",
       "address": "2460 48th Ct, Boulder, CO 80301",
-      "phone": null,
+      "phone": "(720) 821-1993",
       "website": "https://www.mikemaroonecadillac.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.mikemaroonecadillac.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikemaroonecadillac.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikemaroonecadillac.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:01:31Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 45
     },
     "johnson-auto-plaza-brighton": {
       "id": "johnson-auto-plaza-brighton",
@@ -615,16 +767,38 @@
       "state": "CO",
       "zip": "80601",
       "address": "12410 E 136th Avenue, Brighton, CO 80601",
-      "phone": null,
+      "phone": "(303) 654-1940",
       "website": "https://www.johnsonautoplaza.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.johnsonautoplaza.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.johnsonautoplaza.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.johnsonautoplaza.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:02:06Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 6
     },
     "audi-flatirons-broomfield": {
       "id": "audi-flatirons-broomfield",
@@ -634,14 +808,14 @@
       "state": "CO",
       "zip": "80020",
       "address": "13321 W Midway Blvd, Broomfield, CO 80020",
-      "phone": null,
+      "phone": "(303) 222-3321",
       "website": "https://www.audiflatirons.com/en/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:03:25Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -653,16 +827,24 @@
       "state": "CO",
       "zip": "80020",
       "address": "6105 W. 120th Ave., Broomfield, CO 80020",
-      "phone": null,
+      "phone": "(720) 306-0591",
       "website": "https://www.fowlerchevrolet.net/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.fowlerchevrolet.net/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:04:03Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 2
     },
     "land-rover-flatirons-broomfield": {
       "id": "land-rover-flatirons-broomfield",
