@@ -73,46 +73,66 @@ DOMAIN_OVERRIDES: Dict[str, Dict[str, Any]] = {
         "inventory_urls": [
             {
                 "url": "https://www.autonationacuracoloradosprings.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.autonationacuracoloradosprings.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
     "fordmotorcity.com": {
-        "fetch_method": "auto",
+        "fetch_method": "selenium",
         "platform": "dealer.com",
         "inventory_urls": [
             {
                 "url": "https://www.fordmotorcity.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.fordmotorcity.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
     "phillongford.com": {
-        "fetch_method": "auto",
+        "fetch_method": "selenium",
         "platform": "dealer.com",
         "inventory_urls": [
             {
                 "url": "https://www.phillongford.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.phillongford.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
     "hyundaicoloradosprings.com": {
-        "fetch_method": "auto",
+        "fetch_method": "selenium",
         "platform": "dealer.com",
         "inventory_urls": [
             {
                 "url": "https://www.hyundaicoloradosprings.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.hyundaicoloradosprings.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
     "toyotaofcoloradosprings.com": {
-        "fetch_method": "auto",
+        "fetch_method": "selenium",
         "platform": "dealerinspire",
         "inventory_urls": [
             {
@@ -128,14 +148,19 @@ DOMAIN_OVERRIDES: Dict[str, Dict[str, Any]] = {
         ],
     },
     "audicoloradosprings.com": {
-        "fetch_method": "auto",
-        "platform": "dealer.com",
+        "fetch_method": "selenium",
+        "platform": "custom",
         "inventory_urls": [
             {
-                "url": "https://www.audicoloradosprings.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
-                "condition": "all",
-            }
+                "url": "https://www.audicoloradosprings.com/en/inventory/new/",
+                "params": {},
+                "condition": "new",
+            },
+            {
+                "url": "https://www.audicoloradosprings.com/en/inventory/used/",
+                "params": {},
+                "condition": "used",
+            },
         ],
     },
     "bobpenkhusvolvocars.com": {
@@ -144,9 +169,14 @@ DOMAIN_OVERRIDES: Dict[str, Dict[str, Any]] = {
         "inventory_urls": [
             {
                 "url": "https://www.bobpenkhusvolvocars.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.bobpenkhusvolvocars.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
     "bobpenkhusvw.com": {
@@ -155,9 +185,14 @@ DOMAIN_OVERRIDES: Dict[str, Dict[str, Any]] = {
         "inventory_urls": [
             {
                 "url": "https://www.bobpenkhusvw.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.bobpenkhusvw.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
     "bobpenkhusmazdaatpowers.com": {
@@ -166,9 +201,14 @@ DOMAIN_OVERRIDES: Dict[str, Dict[str, Any]] = {
         "inventory_urls": [
             {
                 "url": "https://www.bobpenkhusmazdaatpowers.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.bobpenkhusmazdaatpowers.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
     "rednolandcadillac.com": {
@@ -182,9 +222,14 @@ DOMAIN_OVERRIDES: Dict[str, Dict[str, Any]] = {
         "inventory_urls": [
             {
                 "url": "https://www.benzcoloradosprings.com/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
-            }
+            },
+            {
+                "url": "https://www.benzcoloradosprings.com/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
+            },
         ],
     },
 }
@@ -233,17 +278,17 @@ def build_platform_inventory_candidates(base_url: str, platform: str) -> List[Di
         return [
             {
                 "url": f"{root}/all-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "all",
             },
             {
-                "url": f"{root}/new-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
-                "condition": "new",
+                "url": f"{root}/all-inventory/index.htm",
+                "params": {"normalFuelType": "Plug-In Hybrid"},
+                "condition": "all",
             },
             {
                 "url": f"{root}/used-inventory/index.htm",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"normalFuelType": "Electric"},
                 "condition": "used",
             },
         ]
@@ -266,18 +311,13 @@ def build_platform_inventory_candidates(base_url: str, platform: str) -> List[Di
         return [
             {
                 "url": f"{root}/searchall.aspx",
-                "params": {"FuelType": "Electric,Plug-In Hybrid"},
+                "params": {"FuelType": "Electric"},
                 "condition": "all",
             },
             {
-                "url": f"{root}/searchnew.aspx",
-                "params": {"FuelType": "Electric,Plug-In Hybrid"},
-                "condition": "new",
-            },
-            {
-                "url": f"{root}/searchused.aspx",
-                "params": {"FuelType": "Electric,Plug-In Hybrid"},
-                "condition": "used",
+                "url": f"{root}/searchall.aspx",
+                "params": {"FuelType": "Plug-In Hybrid"},
+                "condition": "all",
             },
         ]
 
@@ -285,7 +325,7 @@ def build_platform_inventory_candidates(base_url: str, platform: str) -> List[Di
         return [
             {
                 "url": f"{root}/VehicleSearchResults",
-                "params": {"fuelType": "Electric,Plug-In Hybrid"},
+                "params": {"fuelType": "Electric"},
                 "condition": "all",
             },
         ]
@@ -294,27 +334,17 @@ def build_platform_inventory_candidates(base_url: str, platform: str) -> List[Di
     return [
         {
             "url": f"{root}/all-inventory/index.htm",
-            "params": {"fuelType": "Electric,Plug-In Hybrid"},
-            "condition": "all",
-        },
-        {
-            "url": f"{root}/used-inventory/index.htm",
-            "params": {"fuelType": "Electric,Plug-In Hybrid"},
-            "condition": "used",
-        },
-        {
-            "url": f"{root}/new-inventory/index.htm",
-            "params": {"fuelType": "Electric,Plug-In Hybrid"},
-            "condition": "new",
-        },
-        {
-            "url": f"{root}/inventory/",
-            "params": {"fuel": "Electric"},
+            "params": {"normalFuelType": "Electric"},
             "condition": "all",
         },
         {
             "url": f"{root}/searchall.aspx",
-            "params": {"FuelType": "Electric,Plug-In Hybrid"},
+            "params": {"FuelType": "Electric"},
+            "condition": "all",
+        },
+        {
+            "url": f"{root}/inventory/",
+            "params": {},
             "condition": "all",
         },
         {

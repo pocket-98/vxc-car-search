@@ -17,6 +17,9 @@ open browser to localhost:5000
 
 ## Sources
 VXC Info
+https://energyoffice.colorado.gov/vehicle-exchange-colorado
+
+CO Rules
 https://www.coloradosos.gov/CCR/GenerateRulePdf.do?ruleVersionId=12196&fileName=1%20CCR%20201-5
 
 Locations for Participating Dealerships

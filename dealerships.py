@@ -366,13 +366,14 @@ def update_dealer_metadata(
     db_path: str = DEALERSHIPS_PATH,
 ) -> None:
     """Update cached scraping metadata (phone, fetch_method, platform, etc.) for one dealer."""
+    nullable_keys = {"last_error", "last_status"}
     with _FILE_LOCK:
         db = load_dealerships(db_path)
         dealer = db.get("dealerships", {}).get(dealer_id)
         if not dealer:
             return
         for key, value in updates.items():
-            if value is not None:
+            if value is not None or key in nullable_keys:
                 dealer[key] = value
         save_dealerships(db, db_path)
 
