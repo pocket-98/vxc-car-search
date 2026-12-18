@@ -2,7 +2,22 @@
 Vehicle Exchange Colorado - search approved dealerships for available vehicles to do VXC
 
 ## Usage
-Script runs both webserver for viewing listings and also updates database json
+`python main.py` performs three steps:
+1. Syncs the official VXC Participating Dealerships Google Sheet into `dealerships.json` (caching all active Colorado dealerships and preserving learned phone numbers, platforms, and `requests`/`selenium` fetch methods).
+2. Starts the pure HTML/CSS web viewer immediately at `http://127.0.0.1:5000`.
+3. Scrapes EV/PHEV inventory in the background (defaulting to Colorado Springs) and saves listings to `vehicles.json`.
+
+### CLI Options
+```bash
+python main.py                          # Sync dealers, start web viewer on :5000, scrape Colorado Springs in background
+python main.py --serve-only             # Start web viewer immediately using cached JSON files
+python main.py --update-only            # Sync dealers and scrape Colorado Springs synchronously, then exit
+python main.py --sync-dealers-only      # Update dealerships.json from the VXC Google Sheet and exit
+python main.py --city Denver            # Scrape a different Colorado city
+python main.py --all                    # Scrape all eligible Colorado dealerships statewide
+python main.py --dealer fordmotorcity   # Scrape specific dealership(s) by ID/name/domain substring
+python main.py --port 5000              # Customize HTTP server port
+```
 
 ## Screenshots
 

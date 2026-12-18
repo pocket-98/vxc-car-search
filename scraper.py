@@ -1078,12 +1078,20 @@ def parse_vehicle_cards(
         if not title or len(title) < 6:
             title = " ".join(str(x) for x in (year, make, model, trim) if x).strip()
         if not title:
-            title = text[:100]
+            m_clean_title = re.search(
+                r"\b(?:New|Used|Certified)?\s*(20\d{2}|199\d)\s+[A-Za-z][A-Za-z0-9\-\.\+\s/]{4,75}",
+                text,
+            )
+            title = m_clean_title.group(0).strip() if m_clean_title else text[:100]
 
         if not price:
-            price_el = card.select_one(".price-value, .final-price, .internet-price, .vehicle-price, [class*='price']")
-            price_text = price_el.get_text(" ", strip=True) if price_el else text
-            m_price = _PRICE_RE.search(price_text)
+            for price_el in card.select(".price-value, .final-price, .internet-price, .vehicle-price, [class*='price']"):
+                m_price = _PRICE_RE.search(price_el.get_text(" ", strip=True))
+                if m_price:
+                    price = m_price.group(1)
+                    break
+        if not price:
+            m_price = _PRICE_RE.search(text)
             if m_price:
                 price = m_price.group(1)
 
