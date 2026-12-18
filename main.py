@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import logging
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Dict, List, Optional, Tuple
@@ -19,7 +20,10 @@ from urllib.parse import parse_qs, urlencode, urlparse
 
 from dealerships import (
     DEALERSHIPS_PATH,
+    DEFAULT_LOG_PATH,
+    DEFAULT_UPDATE_INTERVAL_HOURS,
     VXC_SHEET_VIEW_URL,
+    configure_logging,
     filter_dealerships,
     list_cities,
     load_dealerships,
@@ -30,8 +34,11 @@ from scraper import (
     VEHICLES_PATH,
     VXC_PRICE_CAP,
     load_vehicles_db,
+    partition_stale_dealers,
     run_scrape,
 )
+
+http_logger = logging.getLogger("vxc.http")
 
 
 def _escape(val: Any) -> str:
@@ -479,7 +486,13 @@ def render_inventory_html(
         )
 
     last_vehicles_update = vehicles_db.get("metadata", {}).get("last_updated") or "Never"
-    last_dealers_update = dealers_db.get("metadata", {}).get("last_updated") or "Never"
+    last_dealers_update = (
+        dealers_db.get("metadata", {}).get("last_checked")
+        or dealers_db.get("metadata", {}).get("last_updated")
+        or "Never"
+    )
+    vehicles_ttl = vehicles_db.get("metadata", {}).get("update_interval_hours", DEFAULT_UPDATE_INTERVAL_HOURS)
+    dealers_ttl = dealers_db.get("metadata", {}).get("update_interval_hours", DEFAULT_UPDATE_INTERVAL_HOURS)
 
     refresh_city = city_q if city_q else default_city
 
@@ -526,12 +539,12 @@ def render_inventory_html(
       <div class="stat-card">
         <div class="stat-label">Vehicles Updated</div>
         <div class="stat-value" style="font-size:1rem;">{_escape(last_vehicles_update)}</div>
-        <div class="stat-sub">Saved in vehicles.json</div>
+        <div class="stat-sub">Saved in vehicles.json &middot; {_escape(f"{vehicles_ttl:g}")}h cache</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Dealer Sheet Synced</div>
         <div class="stat-value" style="font-size:1rem;">{_escape(last_dealers_update)}</div>
-        <div class="stat-sub"><a href="{_escape(VXC_SHEET_VIEW_URL)}" target="_blank" rel="noopener noreferrer">Official VXC Sheet</a></div>
+        <div class="stat-sub"><a href="{_escape(VXC_SHEET_VIEW_URL)}" target="_blank" rel="noopener noreferrer">Official VXC Sheet</a> &middot; {_escape(f"{dealers_ttl:g}")}h cache</div>
       </div>
     </section>
 
@@ -643,6 +656,7 @@ def render_inventory_html(
 def make_request_handler(
     default_city: str,
     allow_selenium: bool,
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
     dealerships_path: str = DEALERSHIPS_PATH,
     vehicles_path: str = VEHICLES_PATH,
 ):
@@ -708,9 +722,18 @@ def make_request_handler(
             target_city = form.get("city") or default_city
 
             if parsed.path == "/sync-dealers":
-                res = sync_dealerships(db_path=dealerships_path)
+                force_req = form.get("force") in ("1", "true", "on")
+                res = sync_dealerships(
+                    db_path=dealerships_path,
+                    force=force_req,
+                    max_age_hours=max_age_hours,
+                )
                 if res["error"]:
                     msg = f"Spreadsheet sync failed: {res['error']}"
+                elif res.get("skipped"):
+                    nxt = res.get("next_update_after")
+                    nxt_note = f" Next update after {nxt}." if nxt else ""
+                    msg = f"Skipped dealerships.json sync: {res['reason']}.{nxt_note}"
                 elif res["changed"]:
                     msg = (
                         f"dealerships.json updated: +{res['added']} added, "
@@ -726,25 +749,52 @@ def make_request_handler(
                 if SCRAPE_STATUS.snapshot().get("running"):
                     msg = "A vehicle scrape is already running in the background."
                 else:
+                    force_req = form.get("force") in ("1", "true", "on")
                     scrape_city = None if target_city.lower() == "all" else target_city
-                    threading.Thread(
-                        target=run_scrape,
-                        kwargs={
-                            "city": scrape_city,
-                            "allow_selenium": allow_selenium,
-                            "dealerships_path": dealerships_path,
-                            "vehicles_path": vehicles_path,
-                        },
-                        daemon=True,
-                    ).start()
-                    msg = f"Started background EV/PHEV scrape for {target_city}."
+                    dealers_db = load_dealerships(dealerships_path)
+                    vehicles_db = load_vehicles_db(vehicles_path)
+                    targets = filter_dealerships(dealers_db, city=scrape_city, active_only=True)
+                    stale_targets, fresh_targets, next_after = partition_stale_dealers(
+                        targets,
+                        vehicles_db,
+                        max_age_hours=max_age_hours,
+                        force=force_req,
+                    )
+                    if targets and not stale_targets:
+                        nxt_note = f" Next update after {next_after}." if next_after else ""
+                        msg = (
+                            f"Skipped refresh for {target_city}: all {len(targets)} dealership(s) "
+                            f"were updated within the last {max_age_hours:g}h.{nxt_note}"
+                        )
+                    else:
+                        threading.Thread(
+                            target=run_scrape,
+                            kwargs={
+                                "city": scrape_city,
+                                "allow_selenium": allow_selenium,
+                                "force": force_req,
+                                "max_age_hours": max_age_hours,
+                                "dealerships_path": dealerships_path,
+                                "vehicles_path": vehicles_path,
+                            },
+                            daemon=True,
+                        ).start()
+                        if fresh_targets:
+                            msg = (
+                                f"Started background EV/PHEV scrape for {target_city} "
+                                f"({len(stale_targets)} stale, {len(fresh_targets)} cached < {max_age_hours:g}h skipped)."
+                            )
+                        else:
+                            msg = f"Started background EV/PHEV scrape for {target_city}."
                 self._redirect("/?" + urlencode({"city": target_city, "msg": msg}))
                 return
 
             self._send_bytes(b"Not Found", "text/plain; charset=utf-8", status=404)
 
         def log_message(self, format: str, *args: Any) -> None:
-            print(f"[http] {self.address_string()} - {format % args}", flush=True)
+            msg = f"{self.address_string()} - {format % args}"
+            http_logger.info("%s", msg)
+            print(f"[http] {msg}", flush=True)
 
     return InventoryRequestHandler
 
@@ -754,6 +804,7 @@ def start_server(
     port: int = 5000,
     default_city: str = "Colorado Springs",
     allow_selenium: bool = True,
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
     dealerships_path: str = DEALERSHIPS_PATH,
     vehicles_path: str = VEHICLES_PATH,
 ) -> None:
@@ -761,6 +812,7 @@ def start_server(
     handler_cls = make_request_handler(
         default_city=default_city,
         allow_selenium=allow_selenium,
+        max_age_hours=max_age_hours,
         dealerships_path=dealerships_path,
         vehicles_path=vehicles_path,
     )
@@ -796,29 +848,58 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="Sync dealerships.json from the VXC Google Sheet and exit.",
     )
     parser.add_argument(
+        "--max-age-hours",
+        type=float,
+        default=DEFAULT_UPDATE_INTERVAL_HOURS,
+        help="Minimum hours before refreshing cached dealerships.json/vehicles.json (default: 8). Use 0 to disable.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Force syncing dealerships.json and scraping vehicles.json even if updated within --max-age-hours.",
+    )
+    parser.add_argument(
         "--force-dealer-sync",
         action="store_true",
-        help="Rewrite dealerships.json even if the spreadsheet hash has not changed.",
+        help="Force syncing and rewriting dealerships.json even if fresh or hash unchanged.",
     )
     parser.add_argument(
         "--no-selenium",
         action="store_true",
         help="Disable headless Chrome Selenium fallback (requests only).",
     )
+    parser.add_argument(
+        "--log-file",
+        default=DEFAULT_LOG_PATH,
+        help=f"Path to save detailed runtime/scraper logs (default: {DEFAULT_LOG_PATH}).",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     args = parse_args(argv)
+    log_path = configure_logging(args.log_file)
+    if log_path:
+        print(f"Saving detailed logs to {log_path}", flush=True)
     scrape_city = None if args.all else args.city
     display_city = "all" if args.all else args.city
     allow_selenium = not args.no_selenium
 
     if not args.serve_only:
-        print("Syncing VXC approved dealerships from Google Sheet...", flush=True)
-        sync_res = sync_dealerships(force=args.force_dealer_sync)
+        sync_res = sync_dealerships(
+            force=(args.force or args.force_dealer_sync),
+            max_age_hours=args.max_age_hours,
+        )
         if sync_res["error"]:
             print(f"Warning: could not sync spreadsheet ({sync_res['error']}); using cached dealerships.json.", flush=True)
+        elif sync_res.get("skipped"):
+            nxt = sync_res.get("next_update_after")
+            nxt_note = f" (next update after {nxt})" if nxt else ""
+            print(
+                f"Skipping dealerships.json sync: {sync_res['reason']}{nxt_note} "
+                f"({sync_res['total_active']} active cached).",
+                flush=True,
+            )
         elif sync_res["changed"]:
             print(
                 f"Updated dealerships.json: +{sync_res['added']} added, "
@@ -841,6 +922,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             dealer_filter=args.dealer,
             limit=args.limit,
             allow_selenium=allow_selenium,
+            force=args.force,
+            max_age_hours=args.max_age_hours,
         )
         return 0
 
@@ -852,6 +935,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "dealer_filter": args.dealer,
                 "limit": args.limit,
                 "allow_selenium": allow_selenium,
+                "force": args.force,
+                "max_age_hours": args.max_age_hours,
             },
             daemon=True,
         ).start()
@@ -861,6 +946,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         port=args.port,
         default_city=display_city,
         allow_selenium=allow_selenium,
+        max_age_hours=args.max_age_hours,
     )
     return 0
 

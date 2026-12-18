@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import threading
@@ -24,9 +25,13 @@ from bs4 import BeautifulSoup
 from dealer_overrides import build_platform_inventory_candidates
 from dealerships import (
     DEALERSHIPS_PATH,
+    DEFAULT_UPDATE_INTERVAL_HOURS,
     atomic_write_json,
+    ensure_file_logging,
     filter_dealerships,
+    is_timestamp_fresh,
     load_dealerships,
+    next_update_iso,
     update_dealer_metadata,
     utc_now_iso,
 )
@@ -35,6 +40,7 @@ VEHICLES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vehicl
 VXC_PRICE_CAP = 80000
 
 _VEHICLES_LOCK = threading.RLock()
+logger = logging.getLogger("vxc.scraper")
 
 BROWSER_HEADERS = {
     "User-Agent": (
@@ -201,7 +207,10 @@ def is_ev_or_phev(text: str, explicit_fuel: str = "") -> bool:
 def _empty_vehicles_db() -> Dict[str, Any]:
     return {
         "metadata": {
+            "last_checked": None,
             "last_updated": None,
+            "next_update_after": None,
+            "update_interval_hours": DEFAULT_UPDATE_INTERVAL_HOURS,
             "total_vehicles": 0,
             "dealers_scraped": 0,
             "dealers_with_vehicles": 0,
@@ -229,13 +238,21 @@ def load_vehicles_db(db_path: str = VEHICLES_PATH) -> Dict[str, Any]:
             return _empty_vehicles_db()
 
 
-def save_vehicles_db(data: Dict[str, Any], db_path: str = VEHICLES_PATH) -> None:
-    """Update metadata counts and atomically save ``vehicles.json``."""
+def save_vehicles_db(
+    data: Dict[str, Any],
+    db_path: str = VEHICLES_PATH,
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
+) -> None:
+    """Update metadata counts/timestamps and atomically save ``vehicles.json``."""
     with _VEHICLES_LOCK:
         vehicles = data.get("vehicles", [])
         dealers = data.get("dealers", {})
         meta = data.setdefault("metadata", {})
-        meta["last_updated"] = utc_now_iso()
+        now = utc_now_iso()
+        meta["last_checked"] = now
+        meta["last_updated"] = now
+        meta["update_interval_hours"] = max_age_hours
+        meta["next_update_after"] = next_update_iso(now, max_age_hours=max_age_hours)
         meta["total_vehicles"] = len(vehicles)
         meta["dealers_scraped"] = len(dealers)
         meta["dealers_with_vehicles"] = sum(
@@ -243,6 +260,39 @@ def save_vehicles_db(data: Dict[str, Any], db_path: str = VEHICLES_PATH) -> None
         )
         meta["vxc_price_cap"] = VXC_PRICE_CAP
         atomic_write_json(db_path, data)
+
+
+def partition_stale_dealers(
+    targets: List[Dict[str, Any]],
+    vehicles_db: Dict[str, Any],
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
+    force: bool = False,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Optional[str]]:
+    """Split ``targets`` into ``(stale, fresh, next_update_after)`` using ``vehicles.json`` timestamps."""
+    if force or max_age_hours <= 0:
+        return list(targets), [], None
+
+    v_dealers = vehicles_db.get("dealers", {})
+    stale: List[Dict[str, Any]] = []
+    fresh: List[Dict[str, Any]] = []
+    fresh_timestamps: List[str] = []
+
+    for dealer in targets:
+        rec = v_dealers.get(dealer["id"])
+        scraped_at = rec.get("scraped_at") if isinstance(rec, dict) else None
+        if is_timestamp_fresh(scraped_at, max_age_hours=max_age_hours):
+            fresh.append(dealer)
+            if scraped_at:
+                fresh_timestamps.append(scraped_at)
+        else:
+            stale.append(dealer)
+
+    earliest_next: Optional[str] = None
+    if fresh_timestamps:
+        oldest_fresh = min(fresh_timestamps)
+        earliest_next = next_update_iso(oldest_fresh, max_age_hours=max_age_hours)
+
+    return stale, fresh, earliest_next
 
 
 def upsert_dealer_vehicles(
@@ -304,15 +354,31 @@ def _build_full_url(url: str, params: Optional[Dict[str, Any]] = None) -> str:
     return f"{url}{sep}{urlencode(params, doseq=True)}"
 
 
-def _looks_blocked(html: str, status_code: int = 200) -> bool:
+def _block_reason(html: str, status_code: int = 200) -> Optional[str]:
     if status_code in (401, 403, 406, 429, 503):
-        return True
+        return f"HTTP {status_code}"
     if not html or len(html.strip()) < 250:
-        return True
+        return f"empty/short body ({len(html or '')} bytes, HTTP {status_code})"
     sample = html[:4000].lower()
-    if any(marker in sample for marker in _BOT_BLOCK_MARKERS):
-        return True
-    return False
+    for marker in _BOT_BLOCK_MARKERS:
+        if marker in sample:
+            return f"bot-block marker '{marker}' (HTTP {status_code})"
+    return None
+
+
+def _looks_blocked(html: str, status_code: int = 200) -> bool:
+    return _block_reason(html, status_code) is not None
+
+
+def _extract_page_title(soup: BeautifulSoup) -> str:
+    if soup.title and soup.title.string:
+        return " ".join(soup.title.string.split()).strip()[:120]
+    return ""
+
+
+def _short_err(exc: Any, limit: int = 180) -> str:
+    first_line = str(exc).splitlines()[0] if str(exc) else ""
+    return first_line[:limit]
 
 
 def fetch_page_requests(
@@ -330,8 +396,9 @@ def fetch_page_requests(
         timeout=timeout,
         allow_redirects=True,
     )
-    if _looks_blocked(resp.text, resp.status_code):
-        raise requests.HTTPError(f"Blocked or empty response (HTTP {resp.status_code})", response=resp)
+    reason = _block_reason(resp.text, resp.status_code)
+    if reason:
+        raise requests.HTTPError(f"Blocked or empty response: {reason}", response=resp)
     resp.raise_for_status()
     return resp.text, resp.url, resp.status_code
 
@@ -378,6 +445,12 @@ class DriverPool:
                 raise
         return self._driver
 
+    def reset(self) -> None:
+        """Close the current WebDriver so the next ``get()`` starts a fresh session."""
+        self.close()
+        self._failed = False
+        self.error = None
+
     def close(self) -> None:
         if self._driver is not None:
             try:
@@ -385,6 +458,21 @@ class DriverPool:
             except Exception:
                 pass
             self._driver = None
+
+
+def _is_dead_session_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return any(
+        marker in msg
+        for marker in (
+            "invalid session id",
+            "session not created",
+            "disconnected",
+            "not reachable",
+            "tab crashed",
+            "timed out receiving message from renderer",
+        )
+    )
 
 
 def fetch_page_selenium(
@@ -399,38 +487,51 @@ def fetch_page_selenium(
     from selenium.webdriver.support.ui import WebDriverWait
 
     owns_driver = driver is None and driver_pool is None
-    if driver is None:
-        driver = driver_pool.get() if driver_pool is not None else create_headless_driver()
-
     full_url = _build_full_url(url, params)
-    try:
-        driver.get(full_url)
-        # Wait briefly for body and common inventory selectors or JSON-LD to render.
+    attempts = 2 if (driver is None and driver_pool is not None) else 1
+
+    for attempt in range(attempts):
+        active_driver = driver
+        if active_driver is None:
+            active_driver = driver_pool.get() if driver_pool is not None else create_headless_driver()
+
         try:
-            WebDriverWait(driver, wait_seconds).until(
-                lambda d: d.execute_script("return document.readyState") == "complete"
-            )
-            # Extra settle time for XHR/SPA inventory hydration (avoid skeleton placeholders).
-            card_selector = (
-                "li.vehicle-card:not(.skeleton), .vehicle-card:not(.skeleton), "
-                ".inventory-listing, .srp-vehicle-card, .vehicle-item, .hit, .result-card"
-            )
+            active_driver.get(full_url)
+            # Wait briefly for body and common inventory selectors or JSON-LD to render.
             try:
-                WebDriverWait(driver, min(10, wait_seconds)).until(
-                    lambda d: len(d.find_elements(By.CSS_SELECTOR, card_selector)) > 0
+                WebDriverWait(active_driver, wait_seconds).until(
+                    lambda d: d.execute_script("return document.readyState") == "complete"
                 )
+                # Extra settle time for XHR/SPA inventory hydration (avoid skeleton placeholders).
+                card_selector = (
+                    "li.vehicle-card:not(.skeleton), .vehicle-card:not(.skeleton), "
+                    ".inventory-listing, .srp-vehicle-card, .vehicle-item, .hit, .result-card"
+                )
+                try:
+                    WebDriverWait(active_driver, min(10, wait_seconds)).until(
+                        lambda d: len(d.find_elements(By.CSS_SELECTOR, card_selector)) > 0
+                    )
+                except Exception:
+                    pass
+                time.sleep(2.5)
             except Exception:
                 pass
-            time.sleep(2.5)
-        except Exception:
-            pass
-        return driver.page_source or "", driver.current_url or full_url
-    finally:
-        if owns_driver and driver is not None:
-            try:
-                driver.quit()
-            except Exception:
-                pass
+            return active_driver.page_source or "", active_driver.current_url or full_url
+        except Exception as exc:
+            if driver is None and driver_pool is not None and _is_dead_session_error(exc):
+                logger.warning("Selenium session error on %s (%s); resetting driver pool", full_url, _short_err(exc))
+                driver_pool.reset()
+                if attempt + 1 < attempts:
+                    continue
+            raise
+        finally:
+            if owns_driver and active_driver is not None:
+                try:
+                    active_driver.quit()
+                except Exception:
+                    pass
+
+    raise RuntimeError(f"Failed to fetch {full_url} via Selenium")
 
 
 def fetch_page(
@@ -454,9 +555,14 @@ def fetch_page(
     try:
         html, final_url, _ = fetch_page_requests(url, params=params, session=session)
         return html, final_url, "requests"
-    except Exception:
+    except Exception as req_exc:
         if not allow_selenium:
             raise
+        logger.debug(
+            "requests failed for %s (%s); falling back to headless Chrome",
+            _build_full_url(url, params),
+            _short_err(req_exc),
+        )
         html, final_url = fetch_page_selenium(url, params=params, driver=driver, driver_pool=driver_pool)
         return html, final_url, "selenium"
 
@@ -473,8 +579,17 @@ def _format_phone(match: re.Match) -> Optional[str]:
 
 
 def extract_dealer_phone(soup: BeautifulSoup, html: str = "") -> Optional[str]:
-    """Extract dealership phone number from JSON-LD, ``tel:`` links, or text."""
-    # 1. JSON-LD AutoDealer / LocalBusiness / Organization
+    """Extract dealership phone number from JSON-LD, microdata, ``tel:`` links, or text."""
+    def _parse_tel_value(val: Any) -> Optional[str]:
+        if isinstance(val, list) and val:
+            val = val[0]
+        if isinstance(val, str):
+            m = _PHONE_RE.search(val)
+            if m:
+                return _format_phone(m)
+        return None
+
+    # 1. JSON-LD AutoDealer / LocalBusiness / Organization (including nested seller/offers)
     for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
         raw = script.string or script.get_text() or ""
         if not raw.strip():
@@ -482,15 +597,28 @@ def extract_dealer_phone(soup: BeautifulSoup, html: str = "") -> Optional[str]:
         for obj in _iter_json_ld_objects(raw):
             obj_type = str(obj.get("@type", "")).lower()
             if any(t in obj_type for t in ("dealer", "localbusiness", "organization", "automotive")):
-                tel = obj.get("telephone") or obj.get("phone")
-                if isinstance(tel, list) and tel:
-                    tel = tel[0]
-                if isinstance(tel, str):
-                    m = _PHONE_RE.search(tel)
-                    if m:
-                        formatted = _format_phone(m)
-                        if formatted:
-                            return formatted
+                formatted = _parse_tel_value(obj.get("telephone") or obj.get("phone"))
+                if formatted:
+                    return formatted
+            # Check nested seller or offers.seller objects
+            for nested_key in ("seller", "provider", "brand"):
+                nested = obj.get(nested_key)
+                if isinstance(nested, dict):
+                    formatted = _parse_tel_value(nested.get("telephone") or nested.get("phone"))
+                    if formatted:
+                        return formatted
+            offers = obj.get("offers")
+            if isinstance(offers, dict) and isinstance(offers.get("seller"), dict):
+                formatted = _parse_tel_value(offers["seller"].get("telephone") or offers["seller"].get("phone"))
+                if formatted:
+                    return formatted
+
+    # 1b. Microdata itemprop="telephone"
+    for el in soup.find_all(attrs={"itemprop": re.compile(r"^telephone$", re.IGNORECASE)}):
+        candidate = el.get("content") or el.get("href") or el.get_text(" ", strip=True)
+        formatted = _parse_tel_value(candidate)
+        if formatted:
+            return formatted
 
     # 2. tel: links (prefer sales phone or Colorado 719/303/720/970 area codes)
     candidates: List[Tuple[int, str]] = []
@@ -807,17 +935,43 @@ def _build_vehicle_record(
     }
 
 
+def _record_rejected_sample(
+    diagnostics: Optional[Dict[str, Any]],
+    bucket: str,
+    raw: Dict[str, Any],
+    max_samples: int = 5,
+) -> None:
+    if diagnostics is None:
+        return
+    samples = diagnostics.setdefault(bucket, [])
+    if len(samples) >= max_samples:
+        return
+    title = " ".join(str(raw.get("title") or "").split()).strip()
+    if not title:
+        title = " ".join(
+            str(x) for x in (raw.get("year"), raw.get("make"), raw.get("model"), raw.get("trim")) if x
+        ).strip() or "<no-title>"
+    fuel = " ".join(str(raw.get("fuel_raw") or "").split()).strip()
+    entry = f"{title[:70]} [fuel={fuel!r}]" if fuel else title[:70]
+    if entry not in samples:
+        samples.append(entry)
+
+
 def parse_json_ld_vehicles(
     soup: BeautifulSoup,
     base_url: str,
     dealer: Dict[str, Any],
     default_condition: str = "all",
+    diagnostics: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """Extract EV/PHEV vehicles from Schema.org ``application/ld+json`` blocks."""
     results: List[Dict[str, Any]] = []
     vehicle_types = {"vehicle", "car", "automobile", "motorizedbicycle", "product"}
+    scripts = soup.find_all("script", attrs={"type": "application/ld+json"})
+    candidates = 0
+    filtered_non_ev = 0
 
-    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+    for script in scripts:
         raw_text = script.string or script.get_text() or ""
         for obj in _iter_json_ld_objects(raw_text):
             raw_type = obj.get("@type")
@@ -832,6 +986,7 @@ def parse_json_ld_vehicles(
             ):
                 continue
 
+            candidates += 1
             offers = obj.get("offers")
             if isinstance(offers, list) and offers:
                 offers = offers[0]
@@ -860,31 +1015,41 @@ def parse_json_ld_vehicles(
             elif isinstance(engine, str):
                 engine_text = engine
 
+            raw_vehicle = {
+                "title": obj.get("name") or obj.get("headline") or "",
+                "year": obj.get("vehicleModelDate") or obj.get("modelDate") or obj.get("productionDate"),
+                "make": brand or "",
+                "model": obj.get("model") or "",
+                "trim": obj.get("vehicleConfiguration") or "",
+                "price": offers.get("price") or offers.get("lowPrice") or obj.get("price"),
+                "mileage": mileage_val,
+                "vin": obj.get("vehicleIdentificationNumber") or obj.get("sku"),
+                "stock_number": obj.get("sku") if obj.get("vehicleIdentificationNumber") else None,
+                "fuel_raw": f"{fuel_val} {engine_text}".strip(),
+                "extra_text": f"{obj.get('description', '')} {obj.get('bodyType', '')}",
+                "condition": offers.get("itemCondition") or obj.get("itemCondition") or "",
+                "exterior_color": obj.get("color") or "",
+                "drivetrain": obj.get("driveWheelConfiguration") or "",
+                "url": offers.get("url") or obj.get("url") or base_url,
+                "image_url": obj.get("image"),
+            }
             record = _build_vehicle_record(
-                {
-                    "title": obj.get("name") or obj.get("headline") or "",
-                    "year": obj.get("vehicleModelDate") or obj.get("modelDate") or obj.get("productionDate"),
-                    "make": brand or "",
-                    "model": obj.get("model") or "",
-                    "trim": obj.get("vehicleConfiguration") or "",
-                    "price": offers.get("price") or offers.get("lowPrice") or obj.get("price"),
-                    "mileage": mileage_val,
-                    "vin": obj.get("vehicleIdentificationNumber") or obj.get("sku"),
-                    "stock_number": obj.get("sku") if obj.get("vehicleIdentificationNumber") else None,
-                    "fuel_raw": f"{fuel_val} {engine_text}".strip(),
-                    "extra_text": f"{obj.get('description', '')} {obj.get('bodyType', '')}",
-                    "condition": offers.get("itemCondition") or obj.get("itemCondition") or "",
-                    "exterior_color": obj.get("color") or "",
-                    "drivetrain": obj.get("driveWheelConfiguration") or "",
-                    "url": offers.get("url") or obj.get("url") or base_url,
-                    "image_url": obj.get("image"),
-                },
+                raw_vehicle,
                 dealer=dealer,
                 base_url=base_url,
                 default_condition=default_condition,
             )
             if record:
                 results.append(record)
+            else:
+                filtered_non_ev += 1
+                _record_rejected_sample(diagnostics, "rejected_samples", raw_vehicle)
+
+    if diagnostics is not None:
+        diagnostics["json_ld_scripts"] = len(scripts)
+        diagnostics["json_ld_candidates"] = candidates
+        diagnostics["json_ld_ev_phev"] = len(results)
+        diagnostics["json_ld_filtered_non_ev"] = filtered_non_ev
 
     return results
 
@@ -894,12 +1059,15 @@ def parse_embedded_json_vehicles(
     base_url: str,
     dealer: Dict[str, Any],
     default_condition: str = "all",
+    diagnostics: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """Extract vehicles from common embedded JS state blobs (e.g., Dealer.com / Next.js)."""
     results: List[Dict[str, Any]] = []
     if not html:
         return results
 
+    candidates = 0
+    filtered_non_ev = 0
     # Look for JSON objects that contain a "vin" key alongside price/make/model.
     vin_obj_pattern = re.compile(
         r'\{[^{}]{10,1200}"vin"\s*:\s*"([A-HJ-NPR-Z0-9]{17})"[^{}]{10,1200}\}',
@@ -914,36 +1082,46 @@ def parse_embedded_json_vehicles(
         if not isinstance(obj, dict):
             continue
 
+        candidates += 1
         title = obj.get("title") or obj.get("name") or ""
         if not title:
             title = " ".join(
                 str(x) for x in (obj.get("year"), obj.get("make"), obj.get("model"), obj.get("trim")) if x
             )
+        raw_vehicle = {
+            "title": title,
+            "year": obj.get("year") or obj.get("modelYear"),
+            "make": obj.get("make") or "",
+            "model": obj.get("model") or "",
+            "trim": obj.get("trim") or "",
+            "price": obj.get("price") or obj.get("internetPrice") or obj.get("salePrice") or obj.get("msrp"),
+            "mileage": obj.get("mileage") or obj.get("odometer"),
+            "vin": obj.get("vin"),
+            "stock_number": obj.get("stockNumber") or obj.get("stock"),
+            "fuel_raw": obj.get("fuelType") or obj.get("fuel") or "",
+            "extra_text": f"{obj.get('engine', '')} {obj.get('bodyStyle', '')}",
+            "condition": obj.get("type") or obj.get("condition") or obj.get("inventoryType") or "",
+            "exterior_color": obj.get("exteriorColor") or obj.get("extColor") or "",
+            "drivetrain": obj.get("driveLine") or obj.get("drivetrain") or "",
+            "url": obj.get("link") or obj.get("url") or obj.get("vdpUrl") or base_url,
+            "image_url": obj.get("image") or obj.get("imageUrl") or obj.get("thumbnail"),
+        }
         record = _build_vehicle_record(
-            {
-                "title": title,
-                "year": obj.get("year") or obj.get("modelYear"),
-                "make": obj.get("make") or "",
-                "model": obj.get("model") or "",
-                "trim": obj.get("trim") or "",
-                "price": obj.get("price") or obj.get("internetPrice") or obj.get("salePrice") or obj.get("msrp"),
-                "mileage": obj.get("mileage") or obj.get("odometer"),
-                "vin": obj.get("vin"),
-                "stock_number": obj.get("stockNumber") or obj.get("stock"),
-                "fuel_raw": obj.get("fuelType") or obj.get("fuel") or "",
-                "extra_text": f"{obj.get('engine', '')} {obj.get('bodyStyle', '')}",
-                "condition": obj.get("type") or obj.get("condition") or obj.get("inventoryType") or "",
-                "exterior_color": obj.get("exteriorColor") or obj.get("extColor") or "",
-                "drivetrain": obj.get("driveLine") or obj.get("drivetrain") or "",
-                "url": obj.get("link") or obj.get("url") or obj.get("vdpUrl") or base_url,
-                "image_url": obj.get("image") or obj.get("imageUrl") or obj.get("thumbnail"),
-            },
+            raw_vehicle,
             dealer=dealer,
             base_url=base_url,
             default_condition=default_condition,
         )
         if record:
             results.append(record)
+        else:
+            filtered_non_ev += 1
+            _record_rejected_sample(diagnostics, "rejected_samples", raw_vehicle)
+
+    if diagnostics is not None:
+        diagnostics["embedded_candidates"] = candidates
+        diagnostics["embedded_ev_phev"] = len(results)
+        diagnostics["embedded_filtered_non_ev"] = filtered_non_ev
 
     return results
 
@@ -969,13 +1147,15 @@ def _is_skeleton(el) -> bool:
     return any("skeleton" in str(c).lower() for c in classes)
 
 
-def _find_card_containers(soup: BeautifulSoup) -> List[Any]:
+def _find_card_containers(soup: BeautifulSoup, diagnostics: Optional[Dict[str, Any]] = None) -> List[Any]:
     """Locate real vehicle card containers, falling back to ancestors of ``[data-vin]``."""
     for selector in _CARD_SELECTORS:
         found = [el for el in soup.select(selector) if not _is_skeleton(el)]
         # Ensure at least one card has real text content (not empty loading shells).
         non_empty = [el for el in found if len(el.get_text(" ", strip=True)) >= 20]
         if non_empty:
+            if diagnostics is not None:
+                diagnostics["card_selector"] = selector
             return non_empty
 
     # Fallback: locate enclosing card containers for [data-vin] elements (works on React/SPA sites).
@@ -1005,6 +1185,8 @@ def _find_card_containers(soup: BeautifulSoup) -> List[Any]:
         if id(candidate) not in seen_ids:
             seen_ids.add(id(candidate))
             containers.append(candidate)
+    if diagnostics is not None:
+        diagnostics["card_selector"] = "[data-vin]" if containers else None
     return containers
 
 
@@ -1027,15 +1209,19 @@ def parse_vehicle_cards(
     base_url: str,
     dealer: Dict[str, Any],
     default_condition: str = "all",
+    diagnostics: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """Fallback DOM parser scanning common dealership vehicle card elements."""
     results: List[Dict[str, Any]] = []
-    cards = _find_card_containers(soup)
+    cards = _find_card_containers(soup, diagnostics=diagnostics)
+    candidates = 0
+    filtered_non_ev = 0
 
     for card in cards:
         text = " ".join(card.get_text(" ", strip=True).split())
         if len(text) < 15:
             continue
+        candidates += 1
 
         # Prefer structured HTML data-* attributes when available (Dealer.com / DealerOn / CapitalOne tags).
         attrs = _collect_data_attrs(card)
@@ -1125,31 +1311,40 @@ def parse_vehicle_cards(
                 or img_el.get("src")
             )
 
+        raw_vehicle = {
+            "title": title,
+            "year": year,
+            "make": make,
+            "model": model,
+            "trim": trim,
+            "price": price,
+            "mileage": mileage,
+            "vin": vin,
+            "stock_number": stock_number,
+            "fuel_raw": fuel_raw,
+            "extra_text": text[:400],
+            "condition": condition,
+            "exterior_color": exterior_color,
+            "drivetrain": drivetrain,
+            "url": url,
+            "image_url": image_url,
+        }
         record = _build_vehicle_record(
-            {
-                "title": title,
-                "year": year,
-                "make": make,
-                "model": model,
-                "trim": trim,
-                "price": price,
-                "mileage": mileage,
-                "vin": vin,
-                "stock_number": stock_number,
-                "fuel_raw": fuel_raw,
-                "extra_text": text[:400],
-                "condition": condition,
-                "exterior_color": exterior_color,
-                "drivetrain": drivetrain,
-                "url": url,
-                "image_url": image_url,
-            },
+            raw_vehicle,
             dealer=dealer,
             base_url=base_url,
             default_condition=default_condition,
         )
         if record:
             results.append(record)
+        else:
+            filtered_non_ev += 1
+            _record_rejected_sample(diagnostics, "rejected_samples", raw_vehicle)
+
+    if diagnostics is not None:
+        diagnostics["card_candidates"] = candidates
+        diagnostics["card_ev_phev"] = len(results)
+        diagnostics["card_filtered_non_ev"] = filtered_non_ev
 
     return results
 
@@ -1159,17 +1354,50 @@ def parse_inventory_page(
     base_url: str,
     dealer: Dict[str, Any],
     default_condition: str = "all",
+    diagnostics: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """Parse EV/PHEV vehicles using JSON-LD first, then embedded JSON and DOM cards."""
     if not html:
+        if diagnostics is not None:
+            diagnostics["html_bytes"] = 0
         return []
     soup = BeautifulSoup(html, "lxml")
+    if diagnostics is not None:
+        diagnostics["html_bytes"] = len(html)
+        diagnostics["page_title"] = _extract_page_title(soup)
 
-    vehicles = parse_json_ld_vehicles(soup, base_url, dealer, default_condition=default_condition)
+    vehicles = parse_json_ld_vehicles(
+        soup, base_url, dealer, default_condition=default_condition, diagnostics=diagnostics
+    )
+    parser_used = "json_ld" if vehicles else None
     if not vehicles:
-        vehicles = parse_embedded_json_vehicles(html, base_url, dealer, default_condition=default_condition)
+        vehicles = parse_embedded_json_vehicles(
+            html, base_url, dealer, default_condition=default_condition, diagnostics=diagnostics
+        )
+        if vehicles:
+            parser_used = "embedded_json"
     if not vehicles:
-        vehicles = parse_vehicle_cards(soup, base_url, dealer, default_condition=default_condition)
+        vehicles = parse_vehicle_cards(
+            soup, base_url, dealer, default_condition=default_condition, diagnostics=diagnostics
+        )
+        if vehicles:
+            parser_used = "dom_cards"
+
+    if diagnostics is not None:
+        diagnostics["parser_used"] = parser_used
+        total_cand = (
+            diagnostics.get("json_ld_candidates", 0)
+            + diagnostics.get("embedded_candidates", 0)
+            + diagnostics.get("card_candidates", 0)
+        )
+        diagnostics["total_candidates"] = total_cand
+        if total_cand == 0:
+            diagnostics["data_vin_count"] = len(soup.select("[data-vin]"))
+            diagnostics["raw_vin_count"] = len(set(_VIN_RE.findall(html[:250_000])))
+            body = soup.body
+            body_text = " ".join((body.get_text(" ", strip=True) if body else soup.get_text(" ", strip=True)).split())
+            diagnostics["text_snippet"] = body_text[:220]
+
     return vehicles
 
 
@@ -1194,6 +1422,57 @@ def _dedupe_vehicles(vehicles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 # Dealer Orchestration & Background Progress Tracking
 # ---------------------------------------------------------------------------
 
+def _log_page_diagnostics(
+    dealer_name: str,
+    stage: str,
+    requested_url: str,
+    final_url: str,
+    method: str,
+    parsed_count: int,
+    diag: Dict[str, Any],
+) -> None:
+    """Emit detailed per-page fetch & parser diagnostics to the log file."""
+    redirect_note = f" -> {final_url}" if final_url and final_url != requested_url else ""
+    logger.debug(
+        "[%s] %s (%s): %s%s | bytes=%d | title=%r | ev_phev=%d (parser=%s) | "
+        "json_ld(scripts=%d, cand=%d, ev=%d, non_ev=%d) | "
+        "embedded(cand=%d, ev=%d, non_ev=%d) | "
+        "cards(sel=%s, cand=%d, ev=%d, non_ev=%d)",
+        dealer_name,
+        stage,
+        method,
+        requested_url,
+        redirect_note,
+        diag.get("html_bytes", 0),
+        diag.get("page_title", ""),
+        parsed_count,
+        diag.get("parser_used"),
+        diag.get("json_ld_scripts", 0),
+        diag.get("json_ld_candidates", 0),
+        diag.get("json_ld_ev_phev", 0),
+        diag.get("json_ld_filtered_non_ev", 0),
+        diag.get("embedded_candidates", 0),
+        diag.get("embedded_ev_phev", 0),
+        diag.get("embedded_filtered_non_ev", 0),
+        diag.get("card_selector"),
+        diag.get("card_candidates", 0),
+        diag.get("card_ev_phev", 0),
+        diag.get("card_filtered_non_ev", 0),
+    )
+    rejected = diag.get("rejected_samples") or []
+    if parsed_count == 0 and rejected:
+        logger.debug("[%s] %s sample non-EV/PHEV filtered out: %s", dealer_name, stage, rejected)
+    if parsed_count == 0 and diag.get("total_candidates", 0) == 0:
+        logger.debug(
+            "[%s] %s 0 vehicle elements found | data_vin=%d | raw_vin_regex=%d | snippet=%r",
+            dealer_name,
+            stage,
+            diag.get("data_vin_count", 0),
+            diag.get("raw_vin_count", 0),
+            diag.get("text_snippet", ""),
+        )
+
+
 def scrape_dealer(
     dealer: Dict[str, Any],
     allow_selenium: bool = True,
@@ -1205,15 +1484,40 @@ def scrape_dealer(
     """Scrape one dealership from ``dealerships.json`` and cache learned metadata."""
     website = dealer.get("website", "")
     dealer_id = dealer["id"]
+    dealer_name = dealer.get("name", dealer_id)
     preferred_method = (dealer.get("fetch_method") or "auto").lower()
     force_selenium = preferred_method == "selenium"
 
     detected_platform = dealer.get("platform") or "unknown"
     discovered_phone = dealer.get("phone")
+    saved_phone = discovered_phone
     working_targets: List[Dict[str, Any]] = list(dealer.get("inventory_urls") or [])
     method_used = "selenium" if force_selenium else "requests"
     last_error: Optional[str] = None
     all_vehicles: List[Dict[str, Any]] = []
+    dealer_enriched = dict(dealer)
+
+    logger.info(
+        "[DEALER_START] %s (%s) | city=%s | website=%s | cached_method=%s | cached_platform=%s | cached_phone=%s | cached_urls=%d",
+        dealer_name,
+        dealer_id,
+        dealer.get("city", ""),
+        website,
+        preferred_method,
+        detected_platform,
+        discovered_phone,
+        len(working_targets),
+    )
+
+    def _record_phone(phone: Optional[str], source: str = "") -> None:
+        nonlocal discovered_phone, saved_phone
+        if phone and not discovered_phone:
+            discovered_phone = phone
+            dealer_enriched["phone"] = phone
+            if phone != saved_phone:
+                update_dealer_metadata(dealer_id, {"phone": phone}, db_path=dealerships_path)
+                saved_phone = phone
+                logger.info("[%s] Saved discovered phone %s to dealerships.json (%s)", dealer_name, phone, source or "page")
 
     # Step 1: If we need phone, platform, or inventory URLs, fetch the homepage once.
     need_homepage = (not discovered_phone) or (detected_platform == "unknown") or (not working_targets)
@@ -1231,37 +1535,66 @@ def scrape_dealer(
             method_used = home_method
             home_soup = BeautifulSoup(home_html, "lxml")
             if not discovered_phone:
-                discovered_phone = extract_dealer_phone(home_soup, home_html)
+                _record_phone(extract_dealer_phone(home_soup, home_html), source="homepage")
             if detected_platform == "unknown":
                 detected_platform = detect_platform(home_html, home_url)
             if not working_targets:
                 homepage_discovered_links = discover_inventory_links(home_soup, home_url)
+            logger.debug(
+                "[%s] homepage (%s): %s -> %s | bytes=%d | title=%r | platform=%s | phone=%s | discovered_links=%s",
+                dealer_name,
+                home_method,
+                website,
+                home_url,
+                len(home_html or ""),
+                _extract_page_title(home_soup),
+                detected_platform,
+                discovered_phone,
+                [l["url"] for l in homepage_discovered_links],
+            )
         except Exception as exc:
             last_error = f"Homepage fetch failed: {exc}"
+            logger.warning("[%s] homepage fetch failed (%s): %s", dealer_name, website, _short_err(exc))
 
-    # Refresh dealer copy with discovered phone so vehicle records include it.
-    dealer_enriched = dict(dealer)
+    # Ensure enriched copy carries any discovered phone so vehicle records include it.
     if discovered_phone:
         dealer_enriched["phone"] = discovered_phone
 
     # Step 2: Build candidate inventory targets to scrape.
     if working_targets:
         targets = working_targets
+        target_source = "cached/override"
     else:
         targets = build_platform_inventory_candidates(website, detected_platform)
         for link in homepage_discovered_links:
             if all(t["url"] != link["url"] for t in targets):
                 targets.append(link)
+        target_source = f"platform({detected_platform})+homepage"
 
     successful_targets: List[Dict[str, Any]] = []
     any_page_fetched = False
+    total_candidates_seen = 0
+    all_rejected_samples: List[str] = []
+    max_html_bytes = 0
+    last_page_title = ""
+    target_errors: List[str] = []
 
     # Cap probes if we're guessing generic URLs to keep scrape runtime reasonable.
     max_attempts = len(targets) if working_targets else min(len(targets), 4)
-    for target in targets[:max_attempts]:
+    probed_targets = targets[:max_attempts]
+    logger.debug(
+        "[%s] probing %d target(s) [%s]: %s",
+        dealer_name,
+        len(probed_targets),
+        target_source,
+        [_build_full_url(t["url"], t.get("params")) for t in probed_targets],
+    )
+
+    for idx_t, target in enumerate(probed_targets, start=1):
         t_url = target["url"]
         t_params = target.get("params") or None
         t_cond = target.get("condition", "all")
+        full_req_url = _build_full_url(t_url, t_params)
 
         try:
             html, final_url, used = fetch_page(
@@ -1278,46 +1611,127 @@ def scrape_dealer(
 
             if not discovered_phone:
                 soup_tmp = BeautifulSoup(html, "lxml")
-                discovered_phone = extract_dealer_phone(soup_tmp, html)
-                if discovered_phone:
-                    dealer_enriched["phone"] = discovered_phone
+                _record_phone(extract_dealer_phone(soup_tmp, html), source=f"target#{idx_t}:{used}")
 
             if detected_platform == "unknown":
                 detected_platform = detect_platform(html, final_url)
 
-            parsed = parse_inventory_page(html, final_url, dealer_enriched, default_condition=t_cond)
+            diag: Dict[str, Any] = {}
+            parsed = parse_inventory_page(
+                html, final_url, dealer_enriched, default_condition=t_cond, diagnostics=diag
+            )
+            _log_page_diagnostics(dealer_name, f"target#{idx_t}", full_req_url, final_url, used, len(parsed), diag)
+
+            total_candidates_seen += diag.get("total_candidates", 0)
+            max_html_bytes = max(max_html_bytes, diag.get("html_bytes", 0))
+            if diag.get("page_title"):
+                last_page_title = diag["page_title"]
+            for sample in diag.get("rejected_samples") or []:
+                if sample not in all_rejected_samples and len(all_rejected_samples) < 5:
+                    all_rejected_samples.append(sample)
 
             # Automatic Selenium fallback if requests succeeded with HTML but yielded 0 vehicles
             # (typical for JS-hydrated SPAs like DealerInspire/Algolia or React inventory apps).
             if not parsed and used == "requests" and allow_selenium:
+                logger.debug(
+                    "[%s] target#%d yielded 0 EV/PHEV via requests (candidates=%d); trying Selenium fallback",
+                    dealer_name,
+                    idx_t,
+                    diag.get("total_candidates", 0),
+                )
                 try:
                     sel_html, sel_url = fetch_page_selenium(
                         t_url, params=t_params, driver=driver, driver_pool=driver_pool
                     )
-                    sel_parsed = parse_inventory_page(sel_html, sel_url, dealer_enriched, default_condition=t_cond)
+                    if not discovered_phone:
+                        sel_soup = BeautifulSoup(sel_html, "lxml")
+                        _record_phone(extract_dealer_phone(sel_soup, sel_html), source=f"target#{idx_t}:selenium")
+                    sel_diag: Dict[str, Any] = {}
+                    sel_parsed = parse_inventory_page(
+                        sel_html, sel_url, dealer_enriched, default_condition=t_cond, diagnostics=sel_diag
+                    )
+                    _log_page_diagnostics(
+                        dealer_name,
+                        f"target#{idx_t}:selenium_fallback",
+                        full_req_url,
+                        sel_url,
+                        "selenium",
+                        len(sel_parsed),
+                        sel_diag,
+                    )
+                    total_candidates_seen += sel_diag.get("total_candidates", 0)
+                    max_html_bytes = max(max_html_bytes, sel_diag.get("html_bytes", 0))
+                    if sel_diag.get("page_title"):
+                        last_page_title = sel_diag["page_title"]
+                    for sample in sel_diag.get("rejected_samples") or []:
+                        if sample not in all_rejected_samples and len(all_rejected_samples) < 5:
+                            all_rejected_samples.append(sample)
                     if sel_parsed:
                         parsed = sel_parsed
                         method_used = "selenium"
                         force_selenium = True
-                    if not discovered_phone:
-                        sel_soup = BeautifulSoup(sel_html, "lxml")
-                        discovered_phone = extract_dealer_phone(sel_soup, sel_html)
-                        if discovered_phone:
-                            dealer_enriched["phone"] = discovered_phone
                 except Exception as sel_exc:
                     last_error = f"Selenium fallback failed: {sel_exc}"
+                    target_errors.append(f"target#{idx_t} selenium: {_short_err(sel_exc)}")
+                    logger.warning("[%s] target#%d selenium fallback failed: %s", dealer_name, idx_t, _short_err(sel_exc))
 
             if parsed:
                 all_vehicles.extend(parsed)
                 successful_targets.append(target)
         except Exception as exc:
             last_error = str(exc)
+            target_errors.append(f"target#{idx_t}: {_short_err(exc)}")
+            logger.warning("[%s] target#%d fetch failed (%s): %s", dealer_name, idx_t, full_req_url, _short_err(exc))
             continue
 
     deduped = _dedupe_vehicles(all_vehicles)
+    if discovered_phone:
+        for vehicle in deduped:
+            if not vehicle.get("dealer_phone"):
+                vehicle["dealer_phone"] = discovered_phone
 
     # Clear transient error if we successfully fetched pages and parsed cleanly.
     final_error = None if (any_page_fetched or deduped) else last_error
+
+    if len(deduped) == 0:
+        if final_error:
+            zero_reason = f"fetch_error ({_short_err(final_error)})"
+        elif total_candidates_seen > 0:
+            zero_reason = (
+                f"all_filtered_non_ev (candidates_seen={total_candidates_seen}, "
+                f"samples={all_rejected_samples[:3]})"
+            )
+        elif any_page_fetched:
+            zero_reason = (
+                f"no_vehicle_elements_found (targets_tried={len(probed_targets)}, "
+                f"max_html_bytes={max_html_bytes}, last_title={last_page_title!r}"
+                + (f", target_errors={target_errors}" if target_errors else "")
+                + ")"
+            )
+        else:
+            zero_reason = f"no_targets_fetched (targets_tried={len(probed_targets)})"
+        logger.warning(
+            "[ZERO_VEHICLES] %s (%s) | city=%s | platform=%s | method=%s | phone=%s | reason=%s",
+            dealer_name,
+            dealer_id,
+            dealer.get("city", ""),
+            detected_platform,
+            method_used,
+            discovered_phone,
+            zero_reason,
+        )
+    else:
+        logger.info(
+            "[DEALER_OK] %s (%s) | city=%s | ev_phev=%d | platform=%s | method=%s | phone=%s | working_targets=%d",
+            dealer_name,
+            dealer_id,
+            dealer.get("city", ""),
+            len(deduped),
+            detected_platform,
+            method_used,
+            discovered_phone,
+            len(successful_targets),
+        )
 
     # Persist learned dealership metadata back into dealerships.json.
     learned_updates: Dict[str, Any] = {
@@ -1413,38 +1827,91 @@ def run_scrape(
     dealer_filter: Optional[str] = None,
     limit: Optional[int] = None,
     allow_selenium: bool = True,
+    force: bool = False,
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
     dealerships_path: str = DEALERSHIPS_PATH,
     vehicles_path: str = VEHICLES_PATH,
     progress_callback: Optional[Callable[[str], None]] = None,
 ) -> Dict[str, Any]:
-    """Scrape matching dealerships from ``dealerships.json`` and save ``vehicles.json``."""
-    dealers_db = load_dealerships(dealerships_path)
-    targets = filter_dealerships(dealers_db, city=city, dealer_filter=dealer_filter, active_only=True)
-    if limit is not None and limit > 0:
-        targets = targets[:limit]
+    """Scrape stale matching dealerships from ``dealerships.json`` and save ``vehicles.json``.
 
-    if not SCRAPE_STATUS.start(total=len(targets), city=city):
-        return {"skipped": True, "reason": "Scrape already in progress"}
-
-    vehicles_db = load_vehicles_db(vehicles_path)
-    session = requests.Session()
-    driver_pool = DriverPool(enabled=allow_selenium)
-    total_found = 0
-    error_count = 0
+    Dealerships whose ``scraped_at`` timestamp in ``vehicles.json`` is newer than
+    ``max_age_hours`` (default 8 hours) are skipped unless ``force=True``.
+    """
+    ensure_file_logging()
 
     def _log(msg: str) -> None:
+        logger.info("%s", msg)
         if progress_callback:
             progress_callback(msg)
         else:
             print(msg, flush=True)
 
+    dealers_db = load_dealerships(dealerships_path)
+    targets = filter_dealerships(dealers_db, city=city, dealer_filter=dealer_filter, active_only=True)
+    if limit is not None and limit > 0:
+        targets = targets[:limit]
+
+    vehicles_db = load_vehicles_db(vehicles_path)
+    stale_targets, fresh_targets, next_after = partition_stale_dealers(
+        targets,
+        vehicles_db,
+        max_age_hours=max_age_hours,
+        force=force,
+    )
+
+    if targets and not stale_targets:
+        next_note = f" (next update after {next_after})" if next_after else ""
+        reason = (
+            f"All {len(targets)} dealership(s) for {city or 'All Cities'} were scraped "
+            f"within the last {max_age_hours:g}h{next_note}."
+        )
+        _log(f"Skipping scrape: {reason}")
+        if not SCRAPE_STATUS.snapshot().get("running"):
+            SCRAPE_STATUS.update(message=f"Up to date: {reason}")
+        return {
+            "skipped": True,
+            "reason": reason,
+            "next_update_after": next_after,
+            "dealers_scraped": 0,
+            "dealers_skipped_fresh": len(fresh_targets),
+            "vehicles_found": 0,
+            "errors": 0,
+        }
+
+    if not SCRAPE_STATUS.start(total=len(stale_targets), city=city):
+        return {"skipped": True, "reason": "Scrape already in progress"}
+
+    session = requests.Session()
+    driver_pool = DriverPool(enabled=allow_selenium)
+    total_found = 0
+    error_count = 0
+    zero_count = 0
+
     try:
-        _log(f"Starting EV/PHEV scrape for {len(targets)} dealership(s) (city={city or 'All'})...")
-        for idx, dealer in enumerate(targets, start=1):
+        logger.info(
+            "=== SCRAPE RUN START city=%s dealer_filter=%s total_matching=%d stale=%d fresh_skipped=%d force=%s allow_selenium=%s ===",
+            city or "All",
+            dealer_filter,
+            len(targets),
+            len(stale_targets),
+            len(fresh_targets),
+            force,
+            allow_selenium,
+        )
+        if fresh_targets:
+            _log(
+                f"Skipping {len(fresh_targets)} recently scraped dealership(s) (< {max_age_hours:g}h old); "
+                f"scraping {len(stale_targets)} stale dealership(s) (city={city or 'All'})..."
+            )
+        else:
+            _log(f"Starting EV/PHEV scrape for {len(stale_targets)} dealership(s) (city={city or 'All'})...")
+
+        for idx, dealer in enumerate(stale_targets, start=1):
             SCRAPE_STATUS.update(
                 current_dealer=dealer["name"],
                 completed=idx - 1,
-                message=f"[{idx}/{len(targets)}] Scraping {dealer['name']}...",
+                message=f"[{idx}/{len(stale_targets)}] Scraping {dealer['name']}...",
             )
 
             result = scrape_dealer(
@@ -1457,13 +1924,15 @@ def run_scrape(
 
             count = len(result["vehicles"])
             total_found += count
+            if count == 0:
+                zero_count += 1
             if result["error"]:
                 error_count += 1
-                _log(f"  [{idx}/{len(targets)}] {dealer['name']}: ERROR ({result['error'][:90]})")
+                _log(f"  [{idx}/{len(stale_targets)}] {dealer['name']}: ERROR ({_short_err(result['error'], 90)})")
             else:
                 phone_note = f" | {result['dealer'].get('phone')}" if result["dealer"].get("phone") else ""
                 _log(
-                    f"  [{idx}/{len(targets)}] {dealer['name']}: {count} EV/PHEV "
+                    f"  [{idx}/{len(stale_targets)}] {dealer['name']}: {count} EV/PHEV "
                     f"[{result['fetch_method_used']}]{phone_note}"
                 )
 
@@ -1474,7 +1943,7 @@ def run_scrape(
                 fetch_method_used=result["fetch_method_used"],
                 error=result["error"],
             )
-            save_vehicles_db(vehicles_db, vehicles_path)
+            save_vehicles_db(vehicles_db, vehicles_path, max_age_hours=max_age_hours)
 
             SCRAPE_STATUS.update(
                 completed=idx,
@@ -1483,14 +1952,19 @@ def run_scrape(
             )
 
         summary = (
-            f"Finished scraping {len(targets)} dealership(s): "
-            f"{total_found} EV/PHEV found, {error_count} error(s)."
+            f"Finished scraping {len(stale_targets)} dealership(s): "
+            f"{total_found} EV/PHEV found, {zero_count} returned 0, {error_count} error(s)."
         )
+        if fresh_targets:
+            summary += f" ({len(fresh_targets)} fresh skipped)"
         _log(summary)
+        logger.info("=== SCRAPE RUN END ===")
         SCRAPE_STATUS.finish(summary)
         return {
             "skipped": False,
-            "dealers_scraped": len(targets),
+            "dealers_scraped": len(stale_targets),
+            "dealers_skipped_fresh": len(fresh_targets),
+            "dealers_zero_vehicles": zero_count,
             "vehicles_found": total_found,
             "errors": error_count,
         }

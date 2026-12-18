@@ -13,10 +13,13 @@ import csv
 import hashlib
 import io
 import json
+import logging
+from logging.handlers import RotatingFileHandler
 import os
 import re
 import threading
-from datetime import datetime, timezone
+import time
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse, urlunparse
 
@@ -28,8 +31,76 @@ VXC_SHEET_ID = "1G-nzeJoPgiBLMnGAeZNzFGHpmBbSRfVzNkSfIdHf8dg"
 VXC_SHEET_VIEW_URL = f"https://drive.google.com/file/d/{VXC_SHEET_ID}/view"
 VXC_SHEET_CSV_URL = f"https://docs.google.com/spreadsheets/d/{VXC_SHEET_ID}/export?format=csv"
 DEALERSHIPS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dealerships.json")
+DEFAULT_LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "scraper.log")
+DEFAULT_UPDATE_INTERVAL_HOURS = 8.0
 
 _FILE_LOCK = threading.RLock()
+_LOG_LOCK = threading.Lock()
+_LOG_CONFIGURED_PATH: Optional[str] = None
+
+logger = logging.getLogger("vxc.dealerships")
+
+
+class _UtcFormatter(logging.Formatter):
+    converter = time.gmtime
+
+
+def configure_logging(log_path: Optional[str] = DEFAULT_LOG_PATH) -> Optional[str]:
+    """Configure the ``vxc`` logger to write detailed DEBUG diagnostics to ``log_path``."""
+    global _LOG_CONFIGURED_PATH
+    with _LOG_LOCK:
+        root_logger = logging.getLogger("vxc")
+        root_logger.setLevel(logging.DEBUG)
+        root_logger.propagate = False
+
+        if not log_path:
+            for handler in list(root_logger.handlers):
+                root_logger.removeHandler(handler)
+                try:
+                    handler.close()
+                except Exception:
+                    pass
+            _LOG_CONFIGURED_PATH = None
+            return None
+
+        abs_path = os.path.abspath(log_path)
+        if _LOG_CONFIGURED_PATH == abs_path and root_logger.handlers:
+            return abs_path
+
+        for handler in list(root_logger.handlers):
+            root_logger.removeHandler(handler)
+            try:
+                handler.close()
+            except Exception:
+                pass
+
+        parent = os.path.dirname(abs_path)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+
+        handler = RotatingFileHandler(
+            abs_path,
+            maxBytes=10 * 1024 * 1024,
+            backupCount=5,
+            encoding="utf-8",
+        )
+        handler.setLevel(logging.DEBUG)
+        handler.setFormatter(
+            _UtcFormatter(
+                fmt="%(asctime)s [%(levelname)s] [%(name)s] %(message)s",
+                datefmt="%Y-%m-%dT%H:%M:%SZ",
+            )
+        )
+        root_logger.addHandler(handler)
+        _LOG_CONFIGURED_PATH = abs_path
+        return abs_path
+
+
+def ensure_file_logging(log_path: Optional[str] = DEFAULT_LOG_PATH) -> Optional[str]:
+    """Lazily initialize file logging if not yet configured."""
+    if _LOG_CONFIGURED_PATH is not None:
+        return _LOG_CONFIGURED_PATH
+    return configure_logging(log_path)
 
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -44,8 +115,70 @@ _STATE_ZIP_RE = re.compile(r"\b([A-Z]{2})\s+(\d{5})(?:-\d{4})?\b")
 _ZIP_RE = re.compile(r"\b(80\d{3}|81\d{3})\b")
 
 
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return utc_now().isoformat().replace("+00:00", "Z")
+
+
+def parse_iso_timestamp(value: Optional[str]) -> Optional[datetime]:
+    """Parse an ISO-8601 UTC timestamp string into a timezone-aware datetime."""
+    if not value or not isinstance(value, str):
+        return None
+    text = value.strip()
+    if not text:
+        return None
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def hours_since(timestamp_str: Optional[str], now: Optional[datetime] = None) -> Optional[float]:
+    """Return elapsed hours since ``timestamp_str``, or ``None`` if missing/invalid."""
+    parsed = parse_iso_timestamp(timestamp_str)
+    if parsed is None:
+        return None
+    current = now if now is not None else utc_now()
+    elapsed = (current - parsed).total_seconds() / 3600.0
+    return max(0.0, elapsed)
+
+
+def is_timestamp_fresh(
+    timestamp_str: Optional[str],
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
+    now: Optional[datetime] = None,
+) -> bool:
+    """Return True if ``timestamp_str`` is newer than ``max_age_hours``."""
+    if max_age_hours <= 0:
+        return False
+    parsed = parse_iso_timestamp(timestamp_str)
+    if parsed is None:
+        return False
+    current = now if now is not None else utc_now()
+    age_seconds = (current - parsed).total_seconds()
+    return age_seconds < (max_age_hours * 3600.0)
+
+
+def next_update_iso(
+    timestamp_str: Optional[str],
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
+) -> Optional[str]:
+    """Return the ISO-8601 UTC timestamp when the next update is allowed."""
+    if max_age_hours <= 0:
+        return None
+    parsed = parse_iso_timestamp(timestamp_str)
+    if parsed is None:
+        return None
+    nxt = (parsed + timedelta(hours=max_age_hours)).replace(microsecond=0)
+    return nxt.isoformat().replace("+00:00", "Z")
 
 
 def atomic_write_json(path: str, payload: Dict[str, Any]) -> None:
@@ -113,6 +246,8 @@ def _empty_dealerships_db() -> Dict[str, Any]:
             "csv_export_url": VXC_SHEET_CSV_URL,
             "last_checked": None,
             "last_updated": None,
+            "next_update_after": None,
+            "update_interval_hours": DEFAULT_UPDATE_INTERVAL_HOURS,
             "sheet_sha256": None,
             "total_dealers": 0,
             "active_dealers": 0,
@@ -143,6 +278,7 @@ def save_dealerships(data: Dict[str, Any], db_path: str = DEALERSHIPS_PATH) -> N
     meta = data.setdefault("metadata", {})
     meta.setdefault("source_url", VXC_SHEET_VIEW_URL)
     meta.setdefault("csv_export_url", VXC_SHEET_CSV_URL)
+    meta.setdefault("update_interval_hours", DEFAULT_UPDATE_INTERVAL_HOURS)
     meta["total_dealers"] = len(dealers)
     meta["active_dealers"] = sum(1 for d in dealers.values() if d.get("active", True))
     atomic_write_json(db_path, data)
@@ -227,37 +363,79 @@ def sync_dealerships(
     db_path: str = DEALERSHIPS_PATH,
     csv_url: str = VXC_SHEET_CSV_URL,
     force: bool = False,
+    max_age_hours: float = DEFAULT_UPDATE_INTERVAL_HOURS,
 ) -> Dict[str, Any]:
-    """Sync ``dealerships.json`` with the VXC Google Sheet if changes are detected.
+    """Sync ``dealerships.json`` with the VXC Google Sheet if stale or forced.
 
-    Returns a summary dict: ``{"changed": bool, "added": int, "updated": int,
+    Skips fetching when ``dealerships.json`` already has data checked/updated
+    within ``max_age_hours`` (default 8 hours), unless ``force=True``.
+
+    Returns a summary dict: ``{"changed": bool, "skipped": bool, "reason": Optional[str],
+    "next_update_after": Optional[str], "added": int, "updated": int,
     "deactivated": int, "total_active": int, "error": Optional[str], "data": dict}``.
     """
     existing_db = load_dealerships(db_path)
-    now = utc_now_iso()
+    meta_existing = existing_db.get("metadata", {})
+    last_ts = meta_existing.get("last_checked") or meta_existing.get("last_updated")
+    total_active_existing = sum(
+        1 for d in existing_db.get("dealerships", {}).values() if d.get("active", True)
+    )
 
-    try:
-        csv_text = fetch_vxc_sheet_csv(csv_url=csv_url)
-        sheet_dealers, sheet_hash = parse_vxc_csv(csv_text)
-    except Exception as exc:
+    if (
+        not force
+        and existing_db.get("dealerships")
+        and is_timestamp_fresh(last_ts, max_age_hours=max_age_hours)
+    ):
+        age_h = hours_since(last_ts)
+        age_str = f"{age_h:.1f}h" if age_h is not None else "recently"
+        nxt = next_update_iso(last_ts, max_age_hours=max_age_hours)
+        logger.info("Skipping dealerships.json sync: updated %s ago (< %gh cooldown; next after %s)", age_str, max_age_hours, nxt)
         return {
             "changed": False,
+            "skipped": True,
+            "reason": f"Updated {age_str} ago (< {max_age_hours:g}h cooldown)",
+            "next_update_after": nxt,
             "added": 0,
             "updated": 0,
             "deactivated": 0,
-            "total_active": sum(
-                1 for d in existing_db.get("dealerships", {}).values() if d.get("active", True)
-            ),
+            "total_active": total_active_existing,
+            "error": None,
+            "data": existing_db,
+        }
+
+    now = utc_now_iso()
+
+    try:
+        logger.info("Fetching VXC participating dealerships CSV from %s", csv_url)
+        csv_text = fetch_vxc_sheet_csv(csv_url=csv_url)
+        sheet_dealers, sheet_hash = parse_vxc_csv(csv_text)
+    except Exception as exc:
+        logger.error("Failed to sync VXC dealerships sheet: %s", exc)
+        return {
+            "changed": False,
+            "skipped": False,
+            "reason": None,
+            "next_update_after": meta_existing.get("next_update_after"),
+            "added": 0,
+            "updated": 0,
+            "deactivated": 0,
+            "total_active": total_active_existing,
             "error": str(exc),
             "data": existing_db,
         }
 
     old_hash = existing_db.get("metadata", {}).get("sheet_sha256")
+    nxt_iso = next_update_iso(now, max_age_hours=max_age_hours)
     if not force and old_hash == sheet_hash and existing_db.get("dealerships"):
         existing_db["metadata"]["last_checked"] = now
+        existing_db["metadata"]["update_interval_hours"] = max_age_hours
+        existing_db["metadata"]["next_update_after"] = nxt_iso
         save_dealerships(existing_db, db_path)
         return {
             "changed": False,
+            "skipped": False,
+            "reason": None,
+            "next_update_after": nxt_iso,
             "added": 0,
             "updated": 0,
             "deactivated": 0,
@@ -346,11 +524,23 @@ def sync_dealerships(
     meta["csv_export_url"] = csv_url
     meta["last_checked"] = now
     meta["last_updated"] = now
+    meta["update_interval_hours"] = max_age_hours
+    meta["next_update_after"] = nxt_iso
     meta["sheet_sha256"] = sheet_hash
     save_dealerships(existing_db, db_path)
+    logger.info(
+        "Updated dealerships.json: +%d added, %d updated, %d deactivated (%d active total)",
+        added,
+        updated,
+        deactivated,
+        existing_db["metadata"]["active_dealers"],
+    )
 
     return {
         "changed": True,
+        "skipped": False,
+        "reason": None,
+        "next_update_after": nxt_iso,
         "added": added,
         "updated": updated,
         "deactivated": deactivated,

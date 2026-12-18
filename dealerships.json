@@ -2,11 +2,13 @@
   "metadata": {
     "source_url": "https://drive.google.com/file/d/1G-nzeJoPgiBLMnGAeZNzFGHpmBbSRfVzNkSfIdHf8dg/view",
     "csv_export_url": "https://docs.google.com/spreadsheets/d/1G-nzeJoPgiBLMnGAeZNzFGHpmBbSRfVzNkSfIdHf8dg/export?format=csv",
-    "last_checked": "2026-12-18T17:50:08Z",
+    "last_checked": "2026-12-18T18:22:11Z",
     "last_updated": "2026-12-18T17:41:22Z",
     "sheet_sha256": "c746395e75687e5a20774aa6ce919d0f8cb0353334b6bf71994eb70b9b6bbc3a",
     "total_dealers": 240,
-    "active_dealers": 240
+    "active_dealers": 240,
+    "update_interval_hours": 8.0,
+    "next_update_after": "2026-12-19T02:22:11Z"
   },
   "dealerships": {
     "alfred-automotive-arvada": {
@@ -17,14 +19,14 @@
       "state": "CO",
       "zip": "80002",
       "address": "5790 Lamar St, Arvada, CO 80002",
-      "phone": null,
+      "phone": "(720) 600-0595",
       "website": "https://www.alfredautosales.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:32:14Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -36,14 +38,14 @@
       "state": "CO",
       "zip": "80014",
       "address": "1960 S Havana St, Aurora, CO 80014",
-      "phone": null,
+      "phone": "(303) 337-2886",
       "website": "https://www.adiautosport.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:33:11Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -61,9 +63,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T18:33:11Z",
+      "last_status": "error",
+      "last_error": "Message: unknown error: net::ERR_NAME_NOT_RESOLVED\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x0000000102943cc4 chromedriver + 3013828\n1   chromedriver                        0x0000000102ca5b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x0000000102ca3bb0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 140268\n3   chromedriver                        0x0000000102c9a92c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102760\n4   chromedriver                        0x0000000102c9bb1c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 107352\n5   chromedriver                        0x0000000102c9ac6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 103592\n6   chromedriver                        0x0000000102c9a7f0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102444\n7   chromedriver                        0x0000000102c9a588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n8   chromedriver                        0x0000000102c98e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n9   chromedriver                        0x0000000102c991fc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 96824\n10  chromedriver                        0x0000000102ca87f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 159792\n11  chromedriver                        0x0000000102d0f6b4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581360\n12  chromedriver                        0x0000000102c8aa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x0000000102d0f0f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888\n14  chromedriver                        0x0000000102c8aa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n15  chromedriver                        0x0000000102cd5738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n16  chromedriver                        0x0000000102903c74 chromedriver + 2751604\n17  chromedriver                        0x0000000102916030 chromedriver + 2826288\n18  chromedriver                        0x00000001028fb9f4 chromedriver + 2718196\n19  chromedriver                        0x00000001029168f8 chromedriver + 2828536\n20  chromedriver                        0x00000001028ef0cc chromedriver + 2666700\n21  chromedriver                        0x0000000102932d44 chromedriver + 2944324\n22  chromedriver                        0x0000000102932eb8 chromedriver + 2944696\n23  chromedriver                        0x0000000102943850 chromedriver + 3012688\n24  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n25  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "autovine-aurora": {
@@ -74,14 +76,14 @@
       "state": "CO",
       "zip": "80014",
       "address": "2950 S Jamaica Ct, Ste 215, Aurora, CO 80014",
-      "phone": null,
+      "phone": "(303) 993-2629",
       "website": "https://www.autovineco.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:34:06Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -93,14 +95,14 @@
       "state": "CO",
       "zip": "80011",
       "address": "13801 E Smith Dr Unit B, Aurora, CO 80011",
-      "phone": null,
+      "phone": "(720) 745-9625",
       "website": "https://www.broombroomauto.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:35:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -112,16 +114,22 @@
       "state": "CO",
       "zip": "80012",
       "address": "890 S Havana St, Aurora, CO 80012",
-      "phone": null,
+      "phone": "(720) 828-8889",
       "website": "https://carnova.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://carnova.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:35:47Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 4
     },
     "celebration-chevrolet-aurora": {
       "id": "celebration-chevrolet-aurora",
@@ -131,16 +139,36 @@
       "state": "CO",
       "zip": "80114",
       "address": "2001 S Havana St, Aurora, CO 80114",
-      "phone": null,
+      "phone": "(303) 751-7500",
       "website": "https://www.celebrationchevrolet.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.celebrationchevrolet.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.celebrationchevrolet.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.celebrationchevrolet.com/celebration/shop-electric.htm",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:36:28Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 24
     },
     "imar-llc-aurora": {
       "id": "imar-llc-aurora",
@@ -150,14 +178,14 @@
       "state": "CO",
       "zip": "80014",
       "address": "3000 S Jamaica Ct Ste 135, Aurora, CO 80014",
-      "phone": null,
+      "phone": "(303) 960-3328",
       "website": "https://www.mynextride.com/dealers/9748/imar-llc-aurora-co",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:37:24Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -169,14 +197,14 @@
       "state": "CO",
       "zip": "80015",
       "address": "13791 E Rice Pl, Ste 106, Aurora, CO 80015",
-      "phone": null,
+      "phone": "(303) 269-1749",
       "website": "https://jasaauto.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:38:23Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -188,14 +216,14 @@
       "state": "CO",
       "zip": "80010",
       "address": "590 Havana St, Aurora, CO 80010",
-      "phone": null,
+      "phone": "(303) 753-6000",
       "website": "https://www.jordanmotors.co/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealercenter",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T18:39:31Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -207,16 +235,36 @@
       "state": "CO",
       "zip": "80012",
       "address": "350 S Havana St, Aurora, CO 80012",
-      "phone": null,
+      "phone": "(720) 262-2215",
       "website": "https://www.lhmcoloradojeep.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.lhmcoloradojeep.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.lhmcoloradojeep.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.lhmcoloradojeep.com/new-inventory/index.htm?status=1-1&year=2025-2025",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T18:40:10Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 25
     },
     "len-lyall-chevrolet-aurora": {
       "id": "len-lyall-chevrolet-aurora",
@@ -951,7 +999,7 @@
           "condition": "all"
         }
       ],
-      "last_scraped": "2026-12-18T17:50:16Z",
+      "last_scraped": "2026-12-18T18:22:20Z",
       "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 2

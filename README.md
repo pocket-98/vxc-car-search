@@ -18,6 +18,7 @@ Running `python main.py` executes a three-part pipeline:
 
 1. **Dealership Sync ([`dealerships.py`](dealerships.py))**
    - Downloads the official VXC Participating Dealerships Google Sheet as CSV and parses each dealership's name, county, city, state, ZIP code, address, phone number, and website.
+   - Records `last_checked`, `last_updated`, `update_interval_hours`, and `next_update_after` timestamps in `dealerships.json` and skips fetching if the sheet was checked within the last **8 hours** (configurable via `--max-age-hours` or bypassed with `--force`).
    - Computes a canonical SHA-256 hash of the sheet so `dealerships.json` is only rewritten when the spreadsheet actually changes.
    - Merges updates non-destructively: previously learned scraping metadata (discovered phone numbers, CMS platform, `requests` vs. `selenium` fetch method, and working inventory URLs) is preserved, and dealerships removed from the sheet are marked `active: false` rather than deleted.
 
@@ -34,7 +35,7 @@ Running `python main.py` executes a three-part pipeline:
      2. **Embedded JSON** payloads in page scripts
      3. **HTML DOM vehicle cards** parsed with BeautifulSoup (`lxml`)
    - **Strict EV/PHEV classification & deduplication:** Classifies vehicles as `EV` or `PHEV` using fuel fields and model/trim patterns while excluding standard non-plug-in hybrids (`HEV`, mild hybrid, gas/electric hybrid) and false-positive feature text (e.g., *"electric seats"*, *"electric blue"*). Listings are deduplicated by VIN (merging missing fields like price, mileage, or photos) and flagged with `vxc_price_eligible` for prices at or below the **$80,000 VXC cap**.
-   - **Resilient caching:** If a dealership encounters a transient fetch error and returns 0 listings, its previously scraped listings are preserved in `vehicles.json` while recording the error status.
+   - **8-hour timestamp caching & resilient updates:** Stores `last_checked`, `last_updated`, `update_interval_hours`, `next_update_after`, and per-dealer `scraped_at` timestamps in `vehicles.json`. Dealerships already scraped within the last **8 hours** are skipped automatically (allowing instant restarts while still scraping unscraped cities or remaining dealers from interrupted runs). If a dealership encounters a transient fetch error and returns 0 listings, its previously scraped listings are preserved in `vehicles.json` while recording the error status.
 
 ---
 
@@ -66,6 +67,7 @@ Open `http://127.0.0.1:5000` in your browser to:
 | [`dealer_overrides.py`](dealer_overrides.py) | Curated per-domain overrides, Selenium-preferred domains, and platform inventory URL templates |
 | `dealerships.json` | Auto-generated cache of participating Colorado VXC dealerships and learned scraping metadata |
 | `vehicles.json` | Auto-generated cache of scraped EV/PHEV inventory |
+| `logs/scraper.log` | Rotating debug log with per-dealership fetch/parser diagnostics and `[ZERO_VEHICLES]` summaries (gitignored) |
 
 ---
 
@@ -96,8 +98,18 @@ python main.py --all                    # Scrape all active Colorado VXC dealers
 python main.py --dealer fordmotorcity   # Scrape specific dealership(s) by ID, name, or domain substring
 python main.py --limit 5                # Cap the number of dealerships scraped in a run
 python main.py --no-selenium            # Disable headless Chrome fallback (use requests only)
-python main.py --force-dealer-sync      # Rewrite dealerships.json even if the sheet hash is unchanged
+python main.py --max-age-hours 8        # Set minimum hours before refreshing JSON caches (default: 8; 0 disables)
+python main.py --force                  # Force re-syncing dealerships.json and re-scraping vehicles.json now
+python main.py --force-dealer-sync      # Force syncing dealerships.json even if fresh or hash is unchanged
+python main.py --log-file logs/scraper.log  # Customize log file path (default: logs/scraper.log)
 python main.py --host 0.0.0.0 --port 8080  # Customize bind host and port
+```
+
+### Debugging 0-Vehicle Dealerships
+While running, detailed fetch and parser diagnostics are appended to `logs/scraper.log` (rotating at 10 MB × 5 files), including redirects, HTML sizes, `<title>` tags, JSON-LD/embedded/DOM candidate counts, sample rejected non-EV titles, and page text snippets. To quickly inspect why specific dealerships returned 0 vehicles:
+
+```bash
+grep ZERO_VEHICLES logs/scraper.log
 ```
 
 ---
