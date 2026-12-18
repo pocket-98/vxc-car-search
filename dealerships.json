@@ -2681,10 +2681,10 @@
       "website": "https://www.themountainhyundai.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:42:00Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2696,14 +2696,14 @@
       "state": "CO",
       "zip": "80220",
       "address": "6767 E Colfax Ave, Denver, CO 80220",
-      "phone": null,
+      "phone": "(303) 284-8876",
       "website": "https://primemotorsco.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:43:09Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2715,16 +2715,27 @@
       "state": "CO",
       "zip": "80203",
       "address": "777 N Broadway, Denver, CO 80203",
-      "phone": null,
+      "phone": "(303) 573-7773",
       "website": "https://www.rickenbaughcadillac.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.rickenbaughcadillac.com/new-vehicles/?_dFR%5Bfueltype%5D%5B0%5D=Electric%20Fuel%20System&_dFR%5Btype%5D%5B0%5D=New&_dFR%5Btype%5D%5B1%5D=Demo",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.rickenbaughcadillac.com/demo-loaner-inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:44:08Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 21
     },
     "rickenbaugh-volvo-cars-denver": {
       "id": "rickenbaugh-volvo-cars-denver",
@@ -2734,14 +2745,14 @@
       "state": "CO",
       "zip": "80203",
       "address": "777 N Broadway, Denver, CO 80203",
-      "phone": null,
+      "phone": "(303) 573-7773",
       "website": "https://www.rickenbaughvolvocars.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:45:19Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2753,16 +2764,22 @@
       "state": "CO",
       "zip": "80012",
       "address": "505 S Havana Street, Denver, CO 80012",
-      "phone": null,
+      "phone": "(720) 863-7262",
       "website": "https://schompmazda.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.schompmazda.com/new-vehicles/cx-90-plug-in-hybrid/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:46:18Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 5
     },
     "unlimited-motors-llc-denver": {
       "id": "unlimited-motors-llc-denver",
@@ -2772,16 +2789,22 @@
       "state": "CO",
       "zip": "80229",
       "address": "8796 Welby Rd, Denver, CO 80229",
-      "phone": null,
+      "phone": "(720) 515-6686",
       "website": "https://www.303um.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.303um.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:47:30Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "urban-motors-blue-denver": {
       "id": "urban-motors-blue-denver",
@@ -2791,14 +2814,14 @@
       "state": "CO",
       "zip": "80221",
       "address": "5400 Federal Blvd, Denver, CO 80221",
-      "phone": null,
+      "phone": "(720) 445-7575",
       "website": "https://urbanmotors.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:52:22Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2810,16 +2833,41 @@
       "state": "CO",
       "zip": "81301",
       "address": "1200 Carbon Junction, Durango, CO 81301",
-      "phone": null,
+      "phone": "(844) 496-2224",
       "website": "https://www.durangomotorcompany.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "requests",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.durangomotorcompany.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.durangomotorcompany.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.durangomotorcompany.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://www.durangomotorcompany.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:52:25Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "morehart-murphy-regional-auto-center-durango": {
       "id": "morehart-murphy-regional-auto-center-durango",
@@ -2829,14 +2877,14 @@
       "state": "CO",
       "zip": "81303",
       "address": "31 Parker Ave, Durango, CO 81303",
-      "phone": null,
+      "phone": "(800) 748-2019",
       "website": "https://www.morehartmurphyautocenter.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:53:23Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2854,9 +2902,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T19:53:32Z",
+      "last_status": "error",
+      "last_error": "Message: unknown error: net::ERR_SSL_PROTOCOL_ERROR\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x0000000100fc7cc4 chromedriver + 3013828\n1   chromedriver                        0x0000000101329b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x0000000101327bb0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 140268\n3   chromedriver                        0x000000010131e92c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102760\n4   chromedriver                        0x000000010131fb1c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 107352\n5   chromedriver                        0x000000010131ec6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 103592\n6   chromedriver                        0x000000010131e7f0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102444\n7   chromedriver                        0x000000010131e588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n8   chromedriver                        0x000000010131ce6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n9   chromedriver                        0x000000010131d1fc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 96824\n10  chromedriver                        0x000000010132c7f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 159792\n11  chromedriver                        0x00000001013936b4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581360\n12  chromedriver                        0x000000010130ea3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x00000001013930f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888\n14  chromedriver                        0x000000010130ea3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n15  chromedriver                        0x0000000101359738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n16  chromedriver                        0x0000000100f87c74 chromedriver + 2751604\n17  chromedriver                        0x0000000100f9a030 chromedriver + 2826288\n18  chromedriver                        0x0000000100f7f9f4 chromedriver + 2718196\n19  chromedriver                        0x0000000100f9a8f8 chromedriver + 2828536\n20  chromedriver                        0x0000000100f730cc chromedriver + 2666700\n21  chromedriver                        0x0000000100fb6d44 chromedriver + 2944324\n22  chromedriver                        0x0000000100fb6eb8 chromedriver + 2944696\n23  chromedriver                        0x0000000100fc7850 chromedriver + 3012688\n24  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n25  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "autonation-chrysler-jeep-arapahoe-englewood": {
@@ -2867,16 +2915,31 @@
       "state": "CO",
       "zip": "80112",
       "address": "9980 E Arapahoe Road, Englewood, CO 80112",
-      "phone": null,
+      "phone": "(303) 578-4712",
       "website": "https://www.autonationchryslerjeeparapahoe.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationchryslerjeeparapahoe.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.autonationchryslerjeeparapahoe.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T19:54:15Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 9
     },
     "centennial-leasing-sales-englewood": {
       "id": "centennial-leasing-sales-englewood",
@@ -2886,14 +2949,14 @@
       "state": "CO",
       "zip": "80112",
       "address": "7150 S Joliet Street, Englewood, CO, 80112",
-      "phone": null,
+      "phone": "(303) 233-2277",
       "website": "https://denver.clscars.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:55:20Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2905,14 +2968,14 @@
       "state": "CO",
       "zip": "80113",
       "address": "5460 S. Broadway, Englewood, CO 80113",
-      "phone": null,
+      "phone": "(303) 800-9063",
       "website": "https://www.groovetoyota.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:56:31Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2924,14 +2987,14 @@
       "state": "CO",
       "zip": "80113",
       "address": "4804 S Broadway, Englewood, CO 80113",
-      "phone": null,
+      "phone": "(720) 381-6189",
       "website": "https://www.hooshieauto.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:57:27Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2943,14 +3006,14 @@
       "state": "CO",
       "zip": "80113",
       "address": "5200 S Broadway, Englewood, CO 80113",
-      "phone": null,
+      "phone": "(303) 761-0333",
       "website": "https://johnelwaychevrolet.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:58:46Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2962,14 +3025,14 @@
       "state": "CO",
       "zip": "80113",
       "address": "5295 S Broadway, Englewood, CO 80113",
-      "phone": null,
+      "phone": "(797) 638-4000",
       "website": "https://www.polestar.com/us/spaces/denver",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T19:59:47Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -2981,16 +3044,43 @@
       "state": "CO",
       "zip": "80110",
       "address": "4411 S Santa Fe Dr, Englewood, CO 80110",
-      "phone": null,
+      "phone": "(719) 477-0900",
       "website": "https://www.springsautomotivegroup.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.springsautomotivegroup.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.springsautomotivegroup.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.springsautomotivegroup.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.springsautomotivegroup.com/used-inventory/index.htm?promotionId=660ef67a1e1e2b1675519803",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:00:20Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 17
     },
     "auto-warehouse-inc-fort-collins": {
       "id": "auto-warehouse-inc-fort-collins",
@@ -3000,14 +3090,14 @@
       "state": "CO",
       "zip": "80524",
       "address": "2019 College Ave, Fort Collins, CO 80524",
-      "phone": null,
+      "phone": "(720) 818-3100",
       "website": "https://www.giantautowarehouse.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:01:33Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3025,9 +3115,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T20:01:34Z",
+      "last_status": "error",
+      "last_error": "Message: unknown error: net::ERR_NAME_NOT_RESOLVED\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x0000000100fc7cc4 chromedriver + 3013828\n1   chromedriver                        0x0000000101329b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x0000000101327bb0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 140268\n3   chromedriver                        0x000000010131e92c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102760\n4   chromedriver                        0x000000010131fb1c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 107352\n5   chromedriver                        0x000000010131ec6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 103592\n6   chromedriver                        0x000000010131e7f0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102444\n7   chromedriver                        0x000000010131e588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n8   chromedriver                        0x000000010131ce6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n9   chromedriver                        0x000000010131d1fc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 96824\n10  chromedriver                        0x000000010132c7f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 159792\n11  chromedriver                        0x00000001013936b4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581360\n12  chromedriver                        0x000000010130ea3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x00000001013930f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888\n14  chromedriver                        0x000000010130ea3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n15  chromedriver                        0x0000000101359738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n16  chromedriver                        0x0000000100f87c74 chromedriver + 2751604\n17  chromedriver                        0x0000000100f9a030 chromedriver + 2826288\n18  chromedriver                        0x0000000100f7f9f4 chromedriver + 2718196\n19  chromedriver                        0x0000000100f9a8f8 chromedriver + 2828536\n20  chromedriver                        0x0000000100f730cc chromedriver + 2666700\n21  chromedriver                        0x0000000100fb6d44 chromedriver + 2944324\n22  chromedriver                        0x0000000100fb6eb8 chromedriver + 2944696\n23  chromedriver                        0x0000000100fc7850 chromedriver + 3012688\n24  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n25  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "dellenbach-motors-fort-collins": {
@@ -3038,16 +3128,24 @@
       "state": "CO",
       "zip": "80525",
       "address": "3111 S College Ave, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 226-2438",
       "website": "https://www.dellenbach.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.dellenbach.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:02:10Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 8
     },
     "ed-carroll-motor-company-fort-collins": {
       "id": "ed-carroll-motor-company-fort-collins",
@@ -3057,14 +3155,14 @@
       "state": "CO",
       "zip": "80525",
       "address": "3003 South College Avenue, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 226-3000",
       "website": "https://www.edcarrollmotorco.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:03:08Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3076,16 +3174,31 @@
       "state": "CO",
       "zip": "80525",
       "address": "3835 S College Ave, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 698-7569",
       "website": "https://www.fortcollinsdcjr.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.fortcollinsdcjr.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.fortcollinsdcjr.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:03:51Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 14
     },
     "fort-collins-dodge-chrysler-jeep-fort-collins": {
       "id": "fort-collins-dodge-chrysler-jeep-fort-collins",
@@ -3095,16 +3208,31 @@
       "state": "CO",
       "zip": "80525",
       "address": "224 W. Harmony Rd, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 698-7569",
       "website": "https://www.fortcollinsdcjr.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.fortcollinsdcjr.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.fortcollinsdcjr.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:04:30Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 14
     },
     "fort-collins-kia-fort-collins": {
       "id": "fort-collins-kia-fort-collins",
@@ -3114,16 +3242,24 @@
       "state": "CO",
       "zip": "80525",
       "address": "2849 S College Avenue, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 408-0259",
       "website": "https://www.fortcollinskia.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.fortcollinskia.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:05:11Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 12
     },
     "fort-collins-nissan-fort-collins": {
       "id": "fort-collins-nissan-fort-collins",
@@ -3133,16 +3269,24 @@
       "state": "CO",
       "zip": "80525",
       "address": "5811 S. College Age, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 394-3442",
       "website": "https://www.fortcollinsnissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.fortcollinsnissan.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:05:59Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 12
     },
     "ken-garff-ford-fort-collins-fort-collins": {
       "id": "ken-garff-ford-fort-collins-fort-collins",
@@ -3152,16 +3296,38 @@
       "state": "CO",
       "zip": "80525",
       "address": "4809 S College Ave, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 829-3700",
       "website": "https://www.kengarfffordfortcollins.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.kengarfffordfortcollins.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.kengarfffordfortcollins.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.kengarfffordfortcollins.com/new-vehicles/hybrids-evs/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:06:43Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "markley-buick-gmc-fort-collins": {
       "id": "markley-buick-gmc-fort-collins",
@@ -3171,14 +3337,14 @@
       "state": "CO",
       "zip": "80525",
       "address": "3325 South College Avenue, Fort Collins, CO, 80525",
-      "phone": null,
+      "phone": "(970) 223-1234",
       "website": "https://www.markleygm.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:18:49Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3190,14 +3356,14 @@
       "state": "CO",
       "zip": "80525",
       "address": "3401 South College Avenue, Fort Collins, CO, 80525",
-      "phone": null,
+      "phone": "(970) 226-2213",
       "website": "https://www.markleyhonda.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:19:54Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3209,14 +3375,14 @@
       "state": "CO",
       "zip": "80525",
       "address": "4455 S. College Ave, Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 223-3100",
       "website": "https://pedersentoyota.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:21:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3228,16 +3394,43 @@
       "state": "CO",
       "zip": "80525",
       "address": "4455 S. Mason St., Fort Collins, CO 80525",
-      "phone": null,
+      "phone": "(970) 223-8500",
       "website": "https://pedersenvolvo.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://pedersenvolvo.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://pedersenvolvo.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://pedersenvolvo.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.pedersenvolvocars.com/new-inventory/volvo-xc60-hybrid-fort-collins.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:21:42Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 26
     },
     "watchdog-automotive-fort-collins": {
       "id": "watchdog-automotive-fort-collins",
@@ -3247,14 +3440,14 @@
       "state": "CO",
       "zip": "80524",
       "address": "155 North College Ave, Fort Collins, CO 80524",
-      "phone": null,
+      "phone": "(970) 672-8578",
       "website": "https://www.watchdogautomotive.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:22:38Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3266,14 +3459,14 @@
       "state": "CO",
       "zip": "80524",
       "address": "3115 E Mulberry St, Fort Collins, CO 80524",
-      "phone": null,
+      "phone": "(720) 303-9833",
       "website": "https://www.rmeurosport.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:23:44Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3285,16 +3478,34 @@
       "state": "CO",
       "zip": "80504",
       "address": "8019 Raspberry Way, Frederick, CO 80504",
-      "phone": null,
+      "phone": "(720) 986-3729",
       "website": "https://www.interstatetoyota.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.interstatetoyota.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.interstatetoyota.com/searchnew.aspx",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.interstatetoyota.com/pre-owned.html",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:24:12Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 13
     },
     "stevinson-hyundai-of-frederick-frederick": {
       "id": "stevinson-hyundai-of-frederick-frederick",
@@ -3304,16 +3515,43 @@
       "state": "CO",
       "zip": "80504",
       "address": "8177 Raspberry Way, Frederick, CO 80504",
-      "phone": null,
+      "phone": "(720) 927-8307",
       "website": "https://www.stevinsonhyundai.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.stevinsonhyundai.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.stevinsonhyundai.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.stevinsonhyundai.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.stevinsonhyundai.com/new-inventory/electric-vehicles.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:24:49Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 69
     },
     "bighorn-toyota-glenwood-springs": {
       "id": "bighorn-toyota-glenwood-springs",
@@ -3323,14 +3561,14 @@
       "state": "CO",
       "zip": "81601",
       "address": "130 Center Drive, Glenwood Springs, CO 81601",
-      "phone": null,
+      "phone": "(970) 945-6544",
       "website": "https://www.bighorntoyota.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:25:53Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3342,14 +3580,14 @@
       "state": "CO",
       "zip": "81601",
       "address": "55 Storm King Rd, Glenwood Springs, CO 81601",
-      "phone": null,
+      "phone": "(970) 945-2317",
       "website": "https://www.glenwoodford.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:26:38Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3361,16 +3599,36 @@
       "state": "CO",
       "zip": "81601",
       "address": "51359 Hwy 6, Glenwood Springs, CO 81601",
-      "phone": null,
+      "phone": "(970) 928-9777",
       "website": "https://mtnchevy.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://mtnchevy.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://mtnchevy.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.mtnchevy.com/new-inventory/index.htm?normalFuelType=Electric",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:27:18Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 10
     },
     "phil-long-glenwood-springs-subaru-glenwood-springs": {
       "id": "phil-long-glenwood-springs-subaru-glenwood-springs",
@@ -3380,16 +3638,38 @@
       "state": "CO",
       "zip": "81601",
       "address": "175 Storm King Road, Glenwood Springs, CO 81601",
-      "phone": null,
+      "phone": "(970) 945-7447",
       "website": "https://www.gwsubaru.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.gwsubaru.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.gwsubaru.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.gwsubaru.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:27:56Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 31
     },
     "autonation-subaru-west-golden": {
       "id": "autonation-subaru-west-golden",
@@ -3399,16 +3679,38 @@
       "state": "CO",
       "zip": "80401",
       "address": "16351 W Colfax Ave, Golden, CO 80401",
-      "phone": null,
+      "phone": "(303) 578-6120",
       "website": "https://www.autonationsubaruwest.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationsubaruwest.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.autonationsubaruwest.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.autonationsubaruwest.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:29:34Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 5
     },
     "autonation-buick-gmc-west-golden": {
       "id": "autonation-buick-gmc-west-golden",
@@ -3418,16 +3720,22 @@
       "state": "CO",
       "zip": "80401",
       "address": "16400 W Colfax Ave, Golden, CO 80401",
-      "phone": null,
+      "phone": "(720) 746-2730",
       "website": "https://www.autonationbuickgmcwest.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationbuickgmcwest.com/searchall.aspx?Fueltype=Electric%20Fuel%20System",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:28:58Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 7
     },
     "genesis-of-golden-golden": {
       "id": "genesis-of-golden-golden",
@@ -3437,16 +3745,27 @@
       "state": "CO",
       "zip": "80401",
       "address": "15559 W Colfax Ave, Golden, CO 80401",
-      "phone": null,
+      "phone": "(720) 638-3232",
       "website": "https://www.genesisofgolden.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.genesisofgolden.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://www.genesisofgolden.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:30:49Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "planet-honda-golden": {
       "id": "planet-honda-golden",
@@ -3456,14 +3775,14 @@
       "state": "CO",
       "zip": "80401",
       "address": "15701 W Colfax Ave, Golden, CO 80401",
-      "phone": null,
+      "phone": "(303) 215-4200",
       "website": "https://planethonda.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:32:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3475,14 +3794,14 @@
       "state": "CO",
       "zip": "80401",
       "address": "15601 W Colfax Ave, Golden, CO 80401",
-      "phone": null,
+      "phone": "(303) 215-4200",
       "website": "https://www.planethyundai.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:33:11Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3500,9 +3819,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T20:39:56Z",
+      "last_status": "error",
+      "last_error": "Message: timeout: Timed out receiving message from renderer: -0.005\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x00000001047bfcc4 chromedriver + 3013828\n1   chromedriver                        0x0000000104b21b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x0000000104b167a0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102364\n3   chromedriver                        0x0000000104b16588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n4   chromedriver                        0x0000000104b14e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n5   chromedriver                        0x0000000104b15324 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 97120\n6   chromedriver                        0x0000000104b1e4c8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 134404\n7   chromedriver                        0x0000000104b2b24c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 187016\n8   chromedriver                        0x0000000104b06a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n9   chromedriver                        0x0000000104b158e8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 98596\n10  chromedriver                        0x0000000104b2b110 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 186700\n11  chromedriver                        0x0000000104b8b088 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579780\n12  chromedriver                        0x0000000104b06a3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x0000000104b51738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n14  chromedriver                        0x000000010477fc74 chromedriver + 2751604\n15  chromedriver                        0x0000000104792030 chromedriver + 2826288\n16  chromedriver                        0x00000001047779f4 chromedriver + 2718196\n17  chromedriver                        0x00000001047928f8 chromedriver + 2828536\n18  chromedriver                        0x000000010476b0cc chromedriver + 2666700\n19  chromedriver                        0x00000001047aed44 chromedriver + 2944324\n20  chromedriver                        0x00000001047aeeb8 chromedriver + 2944696\n21  chromedriver                        0x00000001047bf850 chromedriver + 3012688\n22  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n23  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "red-rock-hyundai-grand-junction": {
@@ -3513,14 +3832,14 @@
       "state": "CO",
       "zip": "81505",
       "address": "2162 Highway 6 and 50, Grand Junction, CO 81505",
-      "phone": null,
+      "phone": "(970) 516-3415",
       "website": "https://www.redrockhyundai.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:41:00Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3532,16 +3851,27 @@
       "state": "CO",
       "zip": "81501",
       "address": "2582 Highway 6 & 50, Grand Junction, CO 81501",
-      "phone": null,
+      "phone": "(970) 523-6086",
       "website": "https://redrocknissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://redrocknissan.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://redrocknissan.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:41:32Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 7
     },
     "sunrabbit-grand-junction": {
       "id": "sunrabbit-grand-junction",
@@ -3551,14 +3881,14 @@
       "state": "CO",
       "zip": "81501",
       "address": "1027 S 7th St, Grand Junction, CO 81501",
-      "phone": null,
+      "phone": "(970) 822-7400",
       "website": "https://staging.dealr.website/15821/home",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:42:27Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3570,14 +3900,14 @@
       "state": "CO",
       "zip": "81501",
       "address": "2880 I 70 Business Loop, Grand Junction, CO 81501",
-      "phone": null,
+      "phone": "(970) 640-8029",
       "website": "https://twomplus.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:43:25Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3589,14 +3919,14 @@
       "state": "CO",
       "zip": "80631",
       "address": "3455 F St. #9, Greeley, CO 80631",
-      "phone": null,
+      "phone": "(970) 278-1278",
       "website": "https://www.autointegrity.net/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:44:22Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3608,16 +3938,27 @@
       "state": "CO",
       "zip": "80634",
       "address": "2563 W 28th St, Greeley, CO 80634",
-      "phone": null,
+      "phone": "(970) 795-0500",
       "website": "https://drivenmotion.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "overfuel",
+      "inventory_urls": [
+        {
+          "url": "https://drivenmotion.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://drivenmotion.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:44:53Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "ghent-chevrolet-cadillac-greeley": {
       "id": "ghent-chevrolet-cadillac-greeley",
@@ -3627,14 +3968,14 @@
       "state": "CO",
       "zip": "80634",
       "address": "2715 35th Ave, Greeley, CO 80634",
-      "phone": null,
+      "phone": "(970) 439-4859",
       "website": "https://www.ghentmotors.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:45:31Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3646,16 +3987,29 @@
       "state": "CO",
       "zip": "80634",
       "address": "2501 35th Ave, Greeley, CO 80634",
-      "phone": null,
+      "phone": "(970) 233-7467",
       "website": "https://www.greeleychryslerdodgejeepram.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.greeleychryslerdodgejeepram.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.greeleychryslerdodgejeepram.com/2026-jeep-grand-cherokee-inventory-near-fort-collins.html",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:46:15Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 13
     },
     "greeley-nissan-llc-greeley": {
       "id": "greeley-nissan-llc-greeley",
@@ -3671,8 +4025,8 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:47:32Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3684,16 +4038,24 @@
       "state": "CO",
       "zip": "80634",
       "address": "2605 35th Ave, Greeley, CO 80634",
-      "phone": null,
+      "phone": "(970) 473-3836",
       "website": "https://www.greeleyvolkswagen.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.greeleyvolkswagen.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:48:02Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 8
     },
     "ken-garff-ford-greeley-greeley": {
       "id": "ken-garff-ford-greeley-greeley",
@@ -3703,16 +4065,43 @@
       "state": "CO",
       "zip": "80634",
       "address": "4901 29th St, Greeley, CO 80634",
-      "phone": null,
+      "phone": "(970) 616-3700",
       "website": "https://www.kengarfffordgreeley.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.kengarfffordgreeley.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.kengarfffordgreeley.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.kengarfffordgreeley.com/new-vehicles/hybrids-evs/",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.kengarfffordgreeley.com/new-inventory",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:48:43Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 8
     },
     "mike-shaw-chrysler-dodge-jeep-ram-greeley": {
       "id": "mike-shaw-chrysler-dodge-jeep-ram-greeley",
@@ -3722,16 +4111,22 @@
       "state": "CO",
       "zip": "80634",
       "address": "2501 35th Ave, Greeley, CO 80634",
-      "phone": null,
+      "phone": "(970) 233-7467",
       "website": "https://www.mikeshawjeep.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.greeleychryslerdodgejeepram.com/searchall.aspx",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:49:46Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 4
     },
     "tesla-greenwood-village": {
       "id": "tesla-greenwood-village",
@@ -3784,8 +4179,8 @@
           "condition": "new"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:50:52Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3840,8 +4235,8 @@
           "condition": "new"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:51:59Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3853,14 +4248,14 @@
       "state": "CO",
       "zip": "80640",
       "address": "7911 E 96th Ave, Henderson, CO 80640",
-      "phone": null,
+      "phone": "(339) 243-2023",
       "website": "https://transwest.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:53:00Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3872,14 +4267,14 @@
       "state": "CO",
       "zip": "80216",
       "address": "6828 E County Line Rd, Highlands Ranch, CO 80216",
-      "phone": null,
+      "phone": "(888) 227-7253",
       "website": "https://www.enterprisecarsales.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:53:55Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3891,14 +4286,14 @@
       "state": "CO",
       "zip": "80129",
       "address": "1400 Plum Valley Lane, Highlands Ranch, CO 80129",
-      "phone": null,
+      "phone": "(303) 928-7331",
       "website": "https://mcdonaldhyundai.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:55:07Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3910,16 +4305,27 @@
       "state": "CO",
       "zip": "80129",
       "address": "1320 Plum Valley Lane, Highlands Ranch, CO 80129",
-      "phone": null,
+      "phone": "(720) 548-5098",
       "website": "https://www.mcdonaldnissanhr.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.mcdonaldnissanhr.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mcdonaldnissanhr.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:55:57Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 21
     },
     "mike-ward-alfa-romeo-of-south-denver-highlands-ranch": {
       "id": "mike-ward-alfa-romeo-of-south-denver-highlands-ranch",
@@ -3929,14 +4335,14 @@
       "state": "CO",
       "zip": "80129",
       "address": "1800 Lucent Ct, Highlands Ranch, CO 80129",
-      "phone": null,
+      "phone": "(303) 350-4300",
       "website": "https://www.mikewardalfaromeo.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T20:57:14Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -3948,16 +4354,22 @@
       "state": "CO",
       "zip": "80129",
       "address": "1190 Plum Valley Lane, Highlands Ranch, CO 80129",
-      "phone": null,
+      "phone": "(720) 863-6671",
       "website": "https://schompbmw.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://schompbmw.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:57:59Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 13
     },
     "schomp-honda-highlands-ranch": {
       "id": "schomp-honda-highlands-ranch",
@@ -3967,16 +4379,22 @@
       "state": "CO",
       "zip": "80129",
       "address": "1003 Plum Valley Lane, Highlands Ranch, CO 80129",
-      "phone": null,
+      "phone": "(303) 963-9111",
       "website": "https://schomphonda.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://schomphonda.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:58:59Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 4
     },
     "schomp-mini-highlands-ranch": {
       "id": "schomp-mini-highlands-ranch",
@@ -3986,16 +4404,27 @@
       "state": "CO",
       "zip": "80129",
       "address": "1001 Plum Valley Ln, Highlands Ranch, CO 80129",
-      "phone": null,
+      "phone": "(720) 496-4597",
       "website": "https://schompmini.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://schompmini.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://schompmini.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T20:59:44Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "schomp-mitsubishi-highlands-ranch": {
       "id": "schomp-mitsubishi-highlands-ranch",
@@ -4005,16 +4434,22 @@
       "state": "CO",
       "zip": "80129",
       "address": "959 Plum Valley Ln, Highlands Ranch, CO 80129",
-      "phone": null,
+      "phone": "(720) 343-2269",
       "website": "https://www.schompmitsubishi.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.schompmitsubishi.com/new-vehicles/outlander-phev/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:00:51Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 8
     },
     "perkins-chevrolet-gmc-la-junta": {
       "id": "perkins-chevrolet-gmc-la-junta",
@@ -4024,14 +4459,14 @@
       "state": "CO",
       "zip": "81050",
       "address": "22 East 1st St, La Junta, CO 81050",
-      "phone": null,
+      "phone": "(719) 384-4401",
       "website": "https://www.perkinsgm.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:02:09Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4043,14 +4478,14 @@
       "state": "CO",
       "zip": "80226",
       "address": "275 S Jay St, Lakewood, CO 80226",
-      "phone": null,
+      "phone": "(615) 526-2581",
       "website": "https://www.facebook.com/share/19SDCtBfjh/?mibextid=wwXIfr",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:03:19Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4062,14 +4497,14 @@
       "state": "CO",
       "zip": "80214",
       "address": "6000 W Colfax Ave, Lakewood, CO 80214",
-      "phone": null,
+      "phone": "(720) 974-4845",
       "website": "https://carboardcolorado.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:04:15Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4081,16 +4516,38 @@
       "state": "CO",
       "zip": "80227",
       "address": "2033 South Wadsworth Blvd, Lakewood, CO 80227",
-      "phone": null,
+      "phone": "(303) 986-2233",
       "website": "https://www.emichchevrolet.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.emichchevrolet.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.emichchevrolet.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.emichchevrolet.com/used-chevrolet-ev-denver/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:05:02Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 30
     },
     "empire-lakewood-nissan-lakewood": {
       "id": "empire-lakewood-nissan-lakewood",
@@ -4100,16 +4557,43 @@
       "state": "CO",
       "zip": "80401",
       "address": "14707 W. Colfax Ave., Lakewood, CO 80401",
-      "phone": null,
+      "phone": "(303) 232-8881",
       "website": "https://www.empirelakewoodnissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.empirelakewoodnissan.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.empirelakewoodnissan.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.empirelakewoodnissan.com/new-vehicles/rogue-phev/",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.empirelakewoodnissan.com/electric/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:05:40Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 7
     },
     "jaguar-lakewood-lakewood": {
       "id": "jaguar-lakewood-lakewood",
@@ -4119,14 +4603,14 @@
       "state": "CO",
       "zip": "80214",
       "address": "7999 W Colfax Ave., Lakewood, CO 80214",
-      "phone": null,
+      "phone": "(720) 907-0481",
       "website": "https://www.jaguarlakewood.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:06:14Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4138,16 +4622,31 @@
       "state": "CO",
       "zip": "80215",
       "address": "11595 W. 6th Ave, Lakewood, CO 80215",
-      "phone": null,
+      "phone": "(855) 996-4144",
       "website": "https://www.lhmlakewoodford.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.lhmlakewoodford.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.lhmlakewoodford.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:06:48Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 23
     },
     "larry-h-miller-volkswagen-lakewood-lakewood": {
       "id": "larry-h-miller-volkswagen-lakewood-lakewood",
@@ -4157,16 +4656,31 @@
       "state": "CO",
       "zip": "80214",
       "address": "8303 W. Colfax Ave., Lakewood, CO 80214",
-      "phone": null,
+      "phone": "(855) 552-4322",
       "website": "https://www.lhmvw.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.lhmvw.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.lhmvw.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:07:23Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 18
     },
     "mcdonald-mazda-west-lakewood": {
       "id": "mcdonald-mazda-west-lakewood",
@@ -4176,14 +4690,14 @@
       "state": "CO",
       "zip": "80215",
       "address": "10345 W Colfax Ave, Lakewood, CO 80215",
-      "phone": null,
+      "phone": "(303) 928-7300",
       "website": "https://www.mcdonaldmazdawest.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:08:31Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4201,9 +4715,9 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
-      "last_error": null,
+      "last_scraped": "2026-12-18T21:08:31Z",
+      "last_status": "error",
+      "last_error": "Message: unknown error: net::ERR_NAME_NOT_RESOLVED\n  (Session info: chrome=159.0.8154.112)\nStacktrace:\n0   chromedriver                        0x0000000100773cc4 chromedriver + 3013828\n1   chromedriver                        0x0000000100ad5b04 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148288\n2   chromedriver                        0x0000000100ad3bb0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 140268\n3   chromedriver                        0x0000000100aca92c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102760\n4   chromedriver                        0x0000000100acbb1c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 107352\n5   chromedriver                        0x0000000100acac6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 103592\n6   chromedriver                        0x0000000100aca7f0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102444\n7   chromedriver                        0x0000000100aca588 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101828\n8   chromedriver                        0x0000000100ac8e6c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95912\n9   chromedriver                        0x0000000100ac91fc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 96824\n10  chromedriver                        0x0000000100ad87f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 159792\n11  chromedriver                        0x0000000100b3f6b4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 581360\n12  chromedriver                        0x0000000100abaa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n13  chromedriver                        0x0000000100b3f0f4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579888\n14  chromedriver                        0x0000000100abaa3c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37496\n15  chromedriver                        0x0000000100b05738 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343924\n16  chromedriver                        0x0000000100733c74 chromedriver + 2751604\n17  chromedriver                        0x0000000100746030 chromedriver + 2826288\n18  chromedriver                        0x000000010072b9f4 chromedriver + 2718196\n19  chromedriver                        0x00000001007468f8 chromedriver + 2828536\n20  chromedriver                        0x000000010071f0cc chromedriver + 2666700\n21  chromedriver                        0x0000000100762d44 chromedriver + 2944324\n22  chromedriver                        0x0000000100762eb8 chromedriver + 2944696\n23  chromedriver                        0x0000000100773850 chromedriver + 3012688\n24  libsystem_pthread.dylib             0x000000018496cc54 _pthread_start + 132\n25  libsystem_pthread.dylib             0x0000000184967c18 thread_start + 4\n",
       "last_vehicle_count": 0
     },
     "stevinson-chevrolet-lakewood": {
@@ -4214,16 +4728,31 @@
       "state": "CO",
       "zip": "80401",
       "address": "15000 West Colfax Ave, Lakewood, CO 80401",
-      "phone": null,
+      "phone": "(720) 704-2290",
       "website": "https://www.stevinsonchevrolet.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.stevinsonchevrolet.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.stevinsonchevrolet.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:09:12Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 18
     },
     "stevinson-toyota-west-lakewood": {
       "id": "stevinson-toyota-west-lakewood",
@@ -4233,16 +4762,38 @@
       "state": "CO",
       "zip": "80401",
       "address": "780 Denver West Colorado Mills Blvd., Lakewood, CO 80401",
-      "phone": null,
+      "phone": "(720) 902-9966",
       "website": "https://stevinsontoyotawest.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://stevinsontoyotawest.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://stevinsontoyotawest.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://stevinsontoyotawest.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:09:50Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 42
     },
     "urban-motors-green-lakewood": {
       "id": "urban-motors-green-lakewood",
@@ -4252,14 +4803,14 @@
       "state": "CO",
       "zip": "80214",
       "address": "1655 Wadsworth Blvd, Lakewood, CO 80214",
-      "phone": null,
+      "phone": "(720) 445-7575",
       "website": "https://www.urbanmotors.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:10:53Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4271,14 +4822,14 @@
       "state": "CO",
       "zip": "80214",
       "address": "1840 Wadsworth Boulevard, Lakewood, CO 80214",
-      "phone": null,
+      "phone": "(720) 445-7575",
       "website": "https://www.urbanmotorsco.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:11:57Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4290,16 +4841,24 @@
       "state": "CO",
       "zip": "80129",
       "address": "3106 W County Line Rd, Littleton, CO 80129",
-      "phone": null,
+      "phone": "(303) 835-4602",
       "website": "https://www.alpinebuickgmc.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.alpinebuickgmc.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:12:29Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 6
     },
     "audi-denver-littleton": {
       "id": "audi-denver-littleton",
@@ -4309,16 +4868,24 @@
       "state": "CO",
       "zip": "80121",
       "address": "6060 S Broadway, Littleton CO 80121",
-      "phone": null,
+      "phone": "(303) 795-1100",
       "website": "https://www.audidenver.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.audidenver.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:13:48Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "autonation-chrysler-jeep-broadway-littleton": {
       "id": "autonation-chrysler-jeep-broadway-littleton",
@@ -4328,16 +4895,31 @@
       "state": "CO",
       "zip": "80121",
       "address": "5445 S Broadway, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(303) 732-6111",
       "website": "https://autonationchryslerjeepbroadway.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://autonationchryslerjeepbroadway.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://autonationchryslerjeepbroadway.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:14:30Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 6
     },
     "autonation-dodge-ram-broadway-littleton": {
       "id": "autonation-dodge-ram-broadway-littleton",
@@ -4347,16 +4929,31 @@
       "state": "CO",
       "zip": "80121",
       "address": "5600 S Broadway, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(303) 732-6111",
       "website": "https://autonationdodgerambroadway.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://autonationdodgerambroadway.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://autonationdodgerambroadway.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:15:07Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 6
     },
     "autonation-usa-broadway-littleton": {
       "id": "autonation-usa-broadway-littleton",
@@ -4366,14 +4963,14 @@
       "state": "CO",
       "zip": "80121",
       "address": "5501 S Broadway, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(390) 640-5663",
       "website": "https://www.autonationusa.com/dealership/denver-broadway.htm",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:16:18Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4385,16 +4982,22 @@
       "state": "CO",
       "zip": "80121",
       "address": "5601 S Broadway #120, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(720) 502-4768",
       "website": "https://www.carfindersdenver.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.carfindersdenver.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:17:01Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "colorado-autotrek-inc-littleton": {
       "id": "colorado-autotrek-inc-littleton",
@@ -4404,14 +5007,14 @@
       "state": "CO",
       "zip": "80120",
       "address": "8297 Southpark Circle, Littleton, CO 80120",
-      "phone": null,
+      "phone": "(303) 328-3356",
       "website": "https://www.autotrek.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "overfuel",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:18:00Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4423,14 +5026,14 @@
       "state": "CO",
       "zip": "80122",
       "address": "7590 S. Broadway, Littleton, CO 80122",
-      "phone": null,
+      "phone": "(303) 795-7800",
       "website": "https://www.courtesyacuralittleton.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:19:04Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4442,16 +5045,22 @@
       "state": "CO",
       "zip": "80121",
       "address": "6500 South Broadway, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(303) 928-7332",
       "website": "http://genesisoflittleton.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "http://genesisoflittleton.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:20:06Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "jfr-associates-littleton": {
       "id": "jfr-associates-littleton",
@@ -4461,14 +5070,14 @@
       "state": "CO",
       "zip": "80120",
       "address": "8371 Southpark Lane, Littleton, CO 80120",
-      "phone": null,
+      "phone": "(303) 761-8045",
       "website": "https://www.jfrcars.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:21:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4480,16 +5089,43 @@
       "state": "CO",
       "zip": "80124",
       "address": "8201 Parkway Dr, Littleton, CO 80124",
-      "phone": null,
+      "phone": "(303) 799-1110",
       "website": "https://www.johnelwaycadillac.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.johnelwaycadillac.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.johnelwaycadillac.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.johnelwaycadillac.com/new-vehicles/electric-vehicles/",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.johnelwaycadillac.com/electric-vehicles/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:21:39Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 22
     },
     "mcdonald-mazda-south-littleton": {
       "id": "mcdonald-mazda-south-littleton",
@@ -4499,14 +5135,14 @@
       "state": "CO",
       "zip": "80121",
       "address": "6100 South Broadway, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(303) 928-7374",
       "website": "https://www.mcdonaldmazda.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:22:45Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4518,14 +5154,14 @@
       "state": "CO",
       "zip": "80121",
       "address": "6000 S Broadway, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(303) 928-7294",
       "website": "https://www.mcdonaldvw.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:24:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4537,16 +5173,31 @@
       "state": "CO",
       "zip": "80121",
       "address": "6040 S Broadway, Littleton, CO 80121",
-      "phone": null,
+      "phone": "(303) 928-7377",
       "website": "https://www.mcdonaldvolvocars.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.mcdonaldvolvocars.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mcdonaldvolvocars.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:24:45Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 34
     },
     "peak-kia-littleton-littleton": {
       "id": "peak-kia-littleton-littleton",
@@ -4556,16 +5207,22 @@
       "state": "CO",
       "zip": "80123",
       "address": "5077 S. Wadsworth Blvd, Littleton, CO 80123",
-      "phone": null,
+      "phone": "(303) 904-7800",
       "website": "https://www.peakkia.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "requests",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.peakkia.com/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:25:30Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 4
     },
     "phil-long-ford-of-denver-littleton": {
       "id": "phil-long-ford-of-denver-littleton",
@@ -4575,16 +5232,43 @@
       "state": "CO",
       "zip": "80123",
       "address": "7887 W Tufts Ave, Littleton, CO 80123",
-      "phone": null,
+      "phone": "(844) 250-4168",
       "website": "https://www.phillongdenver.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.phillongdenver.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.phillongdenver.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.phillongdenver.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.phillongdenver.com/new-inventory/new-ford-evs.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:26:09Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 82
     },
     "schomp-nissan-littleton": {
       "id": "schomp-nissan-littleton",
@@ -4594,16 +5278,27 @@
       "state": "CO",
       "zip": "80123",
       "address": "5067 S. Wadsworth Blvd., Littleton, CO 80123",
-      "phone": null,
+      "phone": "(720) 239-2995",
       "website": "https://schompnissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://schompnissan.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://schompnissan.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:26:57Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 24
     },
     "autonation-buick-gmc-park-meadows-lone-tree": {
       "id": "autonation-buick-gmc-park-meadows-lone-tree",
@@ -4613,16 +5308,22 @@
       "state": "CO",
       "zip": "80124",
       "address": "8101 E Parkway Dr, Lone Tree, CO 80124",
-      "phone": null,
+      "phone": "(720) 836-7095",
       "website": "https://www.autonationbuickgmcparkmeadows.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationbuickgmcparkmeadows.com/searchnew.aspx?Fueltype=Electric%20Fuel%20System",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:27:58Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 6
     },
     "bozarth-chevrolet-lone-tree": {
       "id": "bozarth-chevrolet-lone-tree",
@@ -4632,16 +5333,43 @@
       "state": "CO",
       "zip": "80124",
       "address": "8351 Parkway Drive, Lone Tree, CO 80124",
-      "phone": null,
+      "phone": "(720) 773-6699",
       "website": "https://www.bozarthchevrolet.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.bozarthchevrolet.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.bozarthchevrolet.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.bozarthchevrolet.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.bozarthchevrolet.com/new-inventory/index.htm?normalFuelType=Electric",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:28:40Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 22
     },
     "john-elway-cadillac-of-park-meadows-lone-tree": {
       "id": "john-elway-cadillac-of-park-meadows-lone-tree",
@@ -4651,16 +5379,43 @@
       "state": "CO",
       "zip": "80124",
       "address": "8201 Parkway Dr, Lone Tree, CO 80124",
-      "phone": null,
+      "phone": "(303) 799-1110",
       "website": "https://www.johnelwaycadillac.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.johnelwaycadillac.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.johnelwaycadillac.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.johnelwaycadillac.com/new-vehicles/electric-vehicles/",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.johnelwaycadillac.com/electric-vehicles/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:29:14Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 22
     },
     "fowler-kia-of-longmont-longmont": {
       "id": "fowler-kia-of-longmont-longmont",
@@ -4670,14 +5425,14 @@
       "state": "CO",
       "zip": "80504",
       "address": "10258 E I-25 Frontage Rd, Longmont, CO 80504",
-      "phone": null,
+      "phone": "(797) 629-4195",
       "website": "https://fowlerkiaoflongmontkia.cms.dealer.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealer.com",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:31:05Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4689,14 +5444,14 @@
       "state": "CO",
       "zip": "80504",
       "address": "1461 Vista View Dr, Longmont, CO 80504",
-      "phone": null,
+      "phone": "(720) 647-4187",
       "website": "https://www.mcdonaldmazdanorth.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:32:12Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4708,16 +5463,38 @@
       "state": "CO",
       "zip": "80504",
       "address": "1415 Vista View Dr, Longmont, CO 80504",
-      "phone": null,
+      "phone": "(303) 776-2650",
       "website": "https://www.mikemaroonechevroletbuickgmc.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.mikemaroonechevroletbuickgmc.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikemaroonechevroletbuickgmc.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikemaroonechevroletbuickgmc.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:32:49Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 42
     },
     "mike-maroone-ford-longmont-longmont": {
       "id": "mike-maroone-ford-longmont-longmont",
@@ -4727,16 +5504,43 @@
       "state": "CO",
       "zip": "80501",
       "address": "235 Alpine St, Longmont, CO 80501",
-      "phone": null,
+      "phone": "(303) 776-2861",
       "website": "https://www.mikemaroonefordlongmont.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.mikemaroonefordlongmont.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikemaroonefordlongmont.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikemaroonefordlongmont.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.mikemaroonefordlongmont.com/new-inventory/index.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:33:28Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 42
     },
     "prestige-chrysler-dodge-jeep-ram-inc-longmont": {
       "id": "prestige-chrysler-dodge-jeep-ram-inc-longmont",
@@ -4746,16 +5550,24 @@
       "state": "CO",
       "zip": "80501",
       "address": "200 Alpine St, Longmont, CO 80501",
-      "phone": null,
+      "phone": "(720) 759-3589",
       "website": "https://www.prestigechryslerdodge.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.prestigechryslerdodge.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:34:02Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 12
     },
     "red-s-auto-and-truck-longmont": {
       "id": "red-s-auto-and-truck-longmont",
@@ -4765,16 +5577,27 @@
       "state": "CO",
       "zip": "80504",
       "address": "1451 Vista View Dr, Longmont, CO 80504",
-      "phone": null,
+      "phone": "(303) 726-5520",
       "website": "https://www.redsautoandtruck.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "requests",
+      "platform": "overfuel",
+      "inventory_urls": [
+        {
+          "url": "https://www.redsautoandtruck.com/inventory/",
+          "params": {},
+          "condition": "all"
+        },
+        {
+          "url": "https://www.redsautoandtruck.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:34:32Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 13
     },
     "valley-mitsubishi-longmont-longmont": {
       "id": "valley-mitsubishi-longmont-longmont",
@@ -4784,16 +5607,34 @@
       "state": "CO",
       "zip": "80501",
       "address": "1045 Ken Pratt Blvd, Longmont, CO 80501",
-      "phone": null,
+      "phone": "(720) 730-4340",
       "website": "https://www.valleymitsubishi-longmont.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.valleymitsubishi-longmont.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.valleymitsubishi-longmont.com/searchnew.aspx?Model=Outlander%20PHEV",
+          "params": {},
+          "condition": "new"
+        },
+        {
+          "url": "https://www.valleymitsubishi-longmont.com/searchnew.aspx",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:34:59Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 25
     },
     "valley-nissan-longmont": {
       "id": "valley-nissan-longmont",
@@ -4803,16 +5644,24 @@
       "state": "CO",
       "zip": "80501",
       "address": "1005 Ken Pratt Blvd, Longmont, CO 80501",
-      "phone": null,
+      "phone": "(303) 586-2862",
       "website": "https://valleynissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://valleynissan.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:35:50Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 8
     },
     "valley-nissan-subaru-longmont": {
       "id": "valley-nissan-subaru-longmont",
@@ -4822,16 +5671,29 @@
       "state": "CO",
       "zip": "80501",
       "address": "1800 Industrial Circle, Longmont, CO 80501",
-      "phone": null,
+      "phone": "(720) 605-2749",
       "website": "https://www.valleysubaru.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.valleysubaru.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.valleysubaru.com/used-evhybrid-inventory.html",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:36:19Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 17
     },
     "autosearch-usa-louisville": {
       "id": "autosearch-usa-louisville",
@@ -4841,14 +5703,14 @@
       "state": "CO",
       "zip": "80027",
       "address": "609 S Taylor Ave, Louisville, CO 80027",
-      "phone": null,
+      "phone": "(303) 247-9300",
       "website": "https://autosearch-usa.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:37:18Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4860,16 +5722,22 @@
       "state": "CO",
       "zip": "80538",
       "address": "4150 Byrd Dr, Loveland, CO 80538",
-      "phone": null,
+      "phone": "(970) 292-5733",
       "website": "https://www.bmwofloveland.com/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.bmwofloveland.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:38:22Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 5
     },
     "cross-country-motors-loveland": {
       "id": "cross-country-motors-loveland",
@@ -4879,14 +5747,14 @@
       "state": "CO",
       "zip": "80538",
       "address": "3600 N Garfield Ave, Loveland, CO 80538",
-      "phone": null,
+      "phone": "(970) 669-3280",
       "website": "https://www.ccmloveland.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:39:16Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4898,16 +5766,33 @@
       "state": "CO",
       "zip": "80538",
       "address": "3870 Byrd Dr, Loveland, CO 80538",
-      "phone": null,
+      "phone": "(970) 267-5072",
       "website": "https://mycrossroadshyundai.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://mycrossroadshyundai.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://mycrossroadshyundai.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:40:21Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 20
     },
     "davidson-gebhardt-chevrolet-loveland": {
       "id": "davidson-gebhardt-chevrolet-loveland",
@@ -4917,16 +5802,29 @@
       "state": "CO",
       "zip": "80538",
       "address": "3880 Test Cr, Loveland, CO 80538",
-      "phone": null,
+      "phone": "(970) 744-3637",
       "website": "https://lovelandchevy.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://lovelandchevy.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.lovelandchevy.com/new-inventory/index.htm?normalFuelType=Electric",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:40:58Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 8
     },
     "flo-s-auto-sales-llc-loveland": {
       "id": "flo-s-auto-sales-llc-loveland",
@@ -4936,14 +5834,14 @@
       "state": "CO",
       "zip": "80538",
       "address": "1619 N Lincoln Ave, Loveland, CO 80538",
-      "phone": null,
+      "phone": "(970) 460-6768",
       "website": "https://www.flosautosales.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:41:53Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -4955,16 +5853,24 @@
       "state": "CO",
       "zip": "80537",
       "address": "3905 Mountain Lion Drive, Loveland, CO 80537",
-      "phone": null,
+      "phone": "(970) 744-2067",
       "website": "https://www.loveford.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.loveford.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:42:42Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 12
     },
     "mini-of-loveland-loveland": {
       "id": "mini-of-loveland-loveland",
@@ -4974,14 +5880,14 @@
       "state": "CO",
       "zip": "80538",
       "address": "4055 Byrd Dr, Loveland, CO 80538",
-      "phone": null,
+      "phone": "(970) 541-4300",
       "website": "https://www.miniofloveland.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealerinspire",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:44:01Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5036,8 +5942,8 @@
           "condition": "new"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:45:07Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5049,16 +5955,22 @@
       "state": "CO",
       "zip": "80134",
       "address": "18455 Ponderosa Drive, Parker, CO 80134",
-      "phone": null,
+      "phone": "(303) 879-7107",
       "website": "https://www.audiparker.com/en/",
       "active": true,
-      "fetch_method": "auto",
+      "fetch_method": "selenium",
       "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "inventory_urls": [
+        {
+          "url": "https://www.audiparker.com/en/inventory/",
+          "params": {},
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:46:28Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "rocky-mountain-eurosport-parker": {
       "id": "rocky-mountain-eurosport-parker",
@@ -5068,14 +5980,14 @@
       "state": "CO",
       "zip": "80138",
       "address": "19201 Lincoln Ave, Parker, CO 80138",
-      "phone": null,
+      "phone": "(720) 303-9833",
       "website": "https://www.rmeurosport.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:47:28Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5087,16 +5999,31 @@
       "state": "CO",
       "zip": "81008",
       "address": "2525 Hwy 50 West, Pueblo, CO 81008",
-      "phone": null,
+      "phone": "(636) 415-8953",
       "website": "https://davesolonnissan.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://davesolonnissan.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://davesolonnissan.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:48:13Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 11
     },
     "discount-motors-pueblo": {
       "id": "discount-motors-pueblo",
@@ -5106,14 +6033,14 @@
       "state": "CO",
       "zip": "81008",
       "address": "2060 W US Hwy 50, Pueblo, CO 81008",
-      "phone": null,
+      "phone": "(719) 542-2585",
       "website": "https://discountmotorsonline.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:49:12Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5131,8 +6058,8 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:50:30Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5144,14 +6071,14 @@
       "state": "CO",
       "zip": "81005",
       "address": "2701 S Prairie Ave, Pueblo, CO 81005",
-      "phone": null,
+      "phone": "(719) 766-1600",
       "website": "https://milliganmotorspueblo.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:51:28Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5163,16 +6090,29 @@
       "state": "CO",
       "zip": "81008",
       "address": "2220 US Highway 50 West, Pueblo, CO 81008",
-      "phone": null,
+      "phone": "(719) 543-1719",
       "website": "https://www.pueblotoyota.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.pueblotoyota.com/searchall.aspx",
+          "params": {
+            "FuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.pueblotoyota.com/searchnew.aspx",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:51:59Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 5
     },
     "spradley-chevrolet-pueblo": {
       "id": "spradley-chevrolet-pueblo",
@@ -5182,16 +6122,22 @@
       "state": "CO",
       "zip": "81008",
       "address": "2146 Hwy 50 W, Pueblo, CO 81008",
-      "phone": null,
+      "phone": "(719) 423-8311",
       "website": "https://www.spradleychevy.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.spradleychevy.com/searchnew.aspx",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:52:41Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "spradley-hyundai-pueblo": {
       "id": "spradley-hyundai-pueblo",
@@ -5207,8 +6153,8 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:53:59Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5220,16 +6166,43 @@
       "state": "CO",
       "zip": "81008",
       "address": "2145 Hwy 50 W, Pueblo, CO 81008",
-      "phone": null,
+      "phone": "(719) 543-6710",
       "website": "https://www.spradleykia.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.spradleykia.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.spradleykia.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.spradleykia.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.spradleykia.com/new-inventory/kia-electric-vehicles-pueblo-co.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:54:34Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 29
     },
     "columbine-ford-rifle": {
       "id": "columbine-ford-rifle",
@@ -5239,14 +6212,14 @@
       "state": "CO",
       "zip": "81650",
       "address": "2728 Railroad Ave, Rifle, CO 81650",
-      "phone": null,
+      "phone": "(211) 230-0000",
       "website": "https://www.columbineford.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:55:37Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5258,16 +6231,22 @@
       "state": "CO",
       "zip": "81201",
       "address": "931 E Highway 50, Salida, CO 81201",
-      "phone": null,
+      "phone": "(719) 356-9980",
       "website": "https://www.faricysalida.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.faricysalida.com/new-vehicles/chevrolet/",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:56:31Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 1
     },
     "summit-ford-silverthorne": {
       "id": "summit-ford-silverthorne",
@@ -5277,14 +6256,14 @@
       "state": "CO",
       "zip": "80498",
       "address": "200 Buffalo Mountain Dr, Silverthorne, CO 80498",
-      "phone": null,
+      "phone": "(866) 635-2349",
       "website": "https://www.summitford.net/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:57:41Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5296,16 +6275,33 @@
       "state": "CO",
       "zip": "80751",
       "address": "520 E Chestnut St, Sterling, CO 80751",
-      "phone": null,
+      "phone": "(970) 425-0523",
       "website": "https://www.korfchryslerdodgejeepramsterling.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealerinspire",
+      "inventory_urls": [
+        {
+          "url": "https://www.korfchryslerdodgejeepramsterling.com/new-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "new"
+        },
+        {
+          "url": "https://www.korfchryslerdodgejeepramsterling.com/used-vehicles/",
+          "params": {
+            "_dFR[fueltype][0]": "Electric",
+            "_dFR[fueltype][1]": "Plug-In Hybrid"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:58:43Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 19
     },
     "echopark-thornton": {
       "id": "echopark-thornton",
@@ -5315,7 +6311,7 @@
       "state": "CO",
       "zip": "80233",
       "address": "500 E 104th Ave. Thornton, CO 80233",
-      "phone": null,
+      "phone": "(720) 439-7973",
       "website": "https://www.echopark.com/",
       "active": true,
       "fetch_method": "selenium",
@@ -5330,8 +6326,8 @@
           "condition": "used"
         }
       ],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T21:59:14Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5343,16 +6339,31 @@
       "state": "CO",
       "zip": "80234",
       "address": "1950 W 104th Ave, Thornton, CO 80234",
-      "phone": null,
+      "phone": "(303) 301-2711",
       "website": "https://www.grandkia.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.grandkia.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.grandkia.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T21:59:53Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 12
     },
     "larry-h-miller-chrylser-dodge-jeep-ram-104th-thornton": {
       "id": "larry-h-miller-chrylser-dodge-jeep-ram-104th-thornton",
@@ -5362,16 +6373,36 @@
       "state": "CO",
       "zip": "80234",
       "address": "1800 W 104th Ave, Thornton, CO 80234",
-      "phone": null,
+      "phone": "(303) 835-4234",
       "website": "https://www.lhmdenverjeep.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.lhmdenverjeep.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.lhmdenverjeep.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.lhmdenverjeep.com/new-inventory/index.htm?status=1-1&year=2025-2025",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:00:28Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 25
     },
     "mike-shaw-subaru-thornton": {
       "id": "mike-shaw-subaru-thornton",
@@ -5381,16 +6412,38 @@
       "state": "CO",
       "zip": "80234",
       "address": "1650 W 104th Ave, Thornton, CO 80234",
-      "phone": null,
+      "phone": "(303) 438-7500",
       "website": "https://www.mikeshawsubaru.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.mikeshawsubaru.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikeshawsubaru.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Plug-In Hybrid"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.mikeshawsubaru.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:01:03Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 21
     },
     "skyline-mitsubishi-thornton": {
       "id": "skyline-mitsubishi-thornton",
@@ -5400,16 +6453,29 @@
       "state": "CO",
       "zip": "80234",
       "address": "2040 W 104th Ave, Thornton, CO 80234",
-      "phone": null,
+      "phone": "(877) 365-2554",
       "website": "https://www.skylinemitsubishi.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.skylinemitsubishi.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.skylinemitsubishi.com/new-inventory/outlander-phev-thornton-co.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:01:38Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 2
     },
     "phil-long-ford-of-trinidad-trinidad": {
       "id": "phil-long-ford-of-trinidad-trinidad",
@@ -5419,16 +6485,22 @@
       "state": "CO",
       "zip": "81082",
       "address": "422 E Main St, Trinidad, CO 81082",
-      "phone": null,
+      "phone": "(575) 445-6900",
       "website": "https://www.phillongfordoftrinidad.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.ratonford.com/new-inventory/index.htm",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:02:48Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "autonation-honda-104-westminster": {
       "id": "autonation-honda-104-westminster",
@@ -5438,16 +6510,36 @@
       "state": "CO",
       "zip": "80234",
       "address": "2999 W 104th Ave, Westminster, CO 80234",
-      "phone": null,
+      "phone": "(844) 229-7924",
       "website": "https://www.autonationhonda104.com/",
       "active": true,
       "fetch_method": "selenium",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.autonationhonda104.com/all-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "all"
+        },
+        {
+          "url": "https://www.autonationhonda104.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        },
+        {
+          "url": "https://www.autonationhonda104.com/new-inventory/index.htm?normalFuelType=Hybrid&normalFuelType=Electric",
+          "params": {},
+          "condition": "new"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:03:23Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 14
     },
     "elite-motors-westminster": {
       "id": "elite-motors-westminster",
@@ -5457,14 +6549,14 @@
       "state": "CO",
       "zip": "80003",
       "address": "8160 Sheridan Blvd, Westminister, CO 80003",
-      "phone": null,
+      "phone": "(303) 881-9011",
       "website": "https://www.autoelitemotors.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealercenter",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T22:04:30Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5482,8 +6574,8 @@
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T22:05:43Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5495,14 +6587,14 @@
       "state": "CO",
       "zip": "80033",
       "address": "9160 W 44th Ave, Wheat Ridge, CO 80033",
-      "phone": null,
+      "phone": "(720) 532-8833",
       "website": "https://www.elevatedmotors.com/",
       "active": true,
       "fetch_method": "auto",
-      "platform": "unknown",
+      "platform": "dealeron",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T22:06:38Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5514,16 +6606,24 @@
       "state": "CO",
       "zip": "80033",
       "address": "11001 W I-70 Frontage Road N, Wheat Ridge, CO 80033",
-      "phone": null,
+      "phone": "(303) 421-0100",
       "website": "https://www.foundationchevrolet.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealer.com",
+      "inventory_urls": [
+        {
+          "url": "https://www.foundationchevrolet.com/used-inventory/index.htm",
+          "params": {
+            "normalFuelType": "Electric"
+          },
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:07:22Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 3
     },
     "foundation-kia-wheat-ridge": {
       "id": "foundation-kia-wheat-ridge",
@@ -5533,16 +6633,22 @@
       "state": "CO",
       "zip": "80033",
       "address": "11201 W I-70 Frontage Road North, Wheat Ridge, CO 80033",
-      "phone": null,
+      "phone": "(720) 740-6858",
       "website": "https://www.foundationkia.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.foundationkia.com/used-vehicles/",
+          "params": {},
+          "condition": "used"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:08:17Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 5
     },
     "mcmanus-motors-wheat-ridge": {
       "id": "mcmanus-motors-wheat-ridge",
@@ -5552,14 +6658,14 @@
       "state": "CO",
       "zip": "80033",
       "address": "4775 Harlan St., Wheat Ridge, CO 80033",
-      "phone": null,
+      "phone": "(303) 425-8707",
       "website": "https://www.mcmanusmotors.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T22:09:43Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5571,14 +6677,14 @@
       "state": "CO",
       "zip": "80550",
       "address": "4488 Highland Meadows Pkwy, Windsor, CO 80550",
-      "phone": null,
+      "phone": "(970) 225-2205",
       "website": "https://fortcollins.clscars.com/",
       "active": true,
       "fetch_method": "auto",
       "platform": "unknown",
       "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "last_scraped": "2026-12-18T22:10:42Z",
+      "last_status": "ok",
       "last_error": null,
       "last_vehicle_count": 0
     },
@@ -5590,16 +6696,24 @@
       "state": "CO",
       "zip": "80550",
       "address": "1111 Southgate Dr, Windsor, CO 80550",
-      "phone": null,
+      "phone": "(970) 576-3100",
       "website": "https://www.fowlerkiawindsor.com/",
       "active": true,
-      "fetch_method": "auto",
-      "platform": "unknown",
-      "inventory_urls": [],
-      "last_scraped": null,
-      "last_status": null,
+      "fetch_method": "selenium",
+      "platform": "dealeron",
+      "inventory_urls": [
+        {
+          "url": "https://www.fowlerkiawindsor.com/searchall.aspx",
+          "params": {
+            "FuelType": "Electric"
+          },
+          "condition": "all"
+        }
+      ],
+      "last_scraped": "2026-12-18T22:11:23Z",
+      "last_status": "ok",
       "last_error": null,
-      "last_vehicle_count": 0
+      "last_vehicle_count": 12
     }
   }
 }
